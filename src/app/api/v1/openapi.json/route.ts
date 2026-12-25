@@ -1,0 +1,16 @@
+import { z } from "zod";
+import { env } from "@/lib/env";
+import { resultsSchema } from "@/lib/integration";
+
+const text = { type: "string" }, date = { type: "string", format: "date" }, nullable = (x: object) => ({ anyOf: [x, { type: "null" }] });
+const err = (description: string) => ({ description, content: { "application/json": { schema: { type: "object", properties: { error: text } } } } });
+export function GET() {
+  return Response.json({
+    openapi: "3.1.0", info: { title: "RTI CERT API", version: "1.0.0", description: "API publik untuk jadwal dan verifikasi sertifikat, serta API antarsistem untuk hasil belajar." }, servers: [{ url: `${env.appUrl()}/api/v1` }],
+    paths: {
+      "/classes": { get: { summary: "Kelas publik yang membuka pendaftaran", responses: { 200: { description: "Daftar kelas", content: { "application/json": { schema: { type: "object", properties: { data: { type: "array", items: { type: "object", properties: { id: { type: "string", format: "uuid" }, batchNo: text, programCode: text, title: text, category: nullable(text), method: { enum: ["offline", "online", "hybrid"] }, startsOn: date, endsOn: date, hours: { type: "number" }, description: nullable(text), url: { type: "string", format: "uri" } } } } } } } } }, 429: err("Melebihi batas 120 permintaan per menit") } } },
+      "/certificates/{token}": { get: { summary: "Verifikasi sertifikat dengan token acak dari QR Code", parameters: [{ name: "token", in: "path", required: true, schema: { type: "string", pattern: "^[A-Za-z0-9_-]{43}$" } }], responses: { 200: { description: "Data minimum sertifikat", content: { "application/json": { schema: { type: "object", properties: { data: { type: "object", properties: { certificateNo: text, recipientName: text, programTitle: text, certificateType: { enum: ["attendance", "completion", "passing", "competency"] }, issuerName: text, issuedAt: { type: "string", format: "date-time" }, validUntil: nullable(date), status: { enum: ["active", "expired", "suspended", "revoked", "superseded"] }, documentSha256: nullable(text), historical: { type: "boolean" } } } } } } } }, 404: err("Token tidak dikenal"), 429: err("Melebihi batas 60 permintaan per 10 menit") } } },
+      "/integrations/{source}/results": { post: { summary: "Menerima kehadiran dan nilai dari TrainLive atau CAMSRTI", description: "X-RTI-Signature berisi sha256=HMAC-SHA256(kunci sistem, `${X-RTI-Timestamp}.${isi permintaan}`). Timestamp dalam detik Unix dan berlaku 5 menit. Pengiriman ulang dengan Idempotency-Key dan isi yang sama aman.", parameters: [{ name: "source", in: "path", required: true, schema: { enum: ["trainlive", "camsrti"] } }, ...["X-RTI-Timestamp", "X-RTI-Signature", "Idempotency-Key"].map((name) => ({ name, in: "header", required: true, schema: text }))], requestBody: { required: true, content: { "application/json": { schema: z.toJSONSchema(resultsSchema, { io: "input" }) } } }, responses: { 200: { description: "Diterima. Kolom rejected memuat baris yang tidak diproses." }, 401: err("Tanda tangan atau waktu tidak valid"), 403: err("Integrasi belum diaktifkan"), 404: err("Kelas tidak ditemukan"), 409: err("Kelas sudah ditutup atau kunci idempotensi dipakai untuk isi lain"), 422: err("Isi permintaan tidak sesuai skema") } } },
+    },
+  }, { headers: { "Cache-Control": "public, max-age=300" } });
+}
