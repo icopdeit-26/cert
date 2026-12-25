@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_ephemeral
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_PG_URL: postgresql://postgres:ci_ephemeral@127.0.0.1:5432
+      DIRECT_URL: postgresql://rticert_owner:local@127.0.0.1:5432/rticert
+      DATABASE_URL: postgresql://rticert_app:local@127.0.0.1:5432/rticert
+      APP_DB_ROLE: rticert_app
+      APP_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run security:deps
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Rahasia sementara untuk uji
+        run: for k in AUTH_SECRET TOTP_ENCRYPTION_KEY AUTH_RATE_LIMIT_SECRET CRON_SECRET INTEGRATION_API_SECRET; do echo "$k=$(openssl rand -hex 32)" >> "$GITHUB_ENV"; done
+      - name: Dokumen sesuai dengan kode
+        run: npm run docs && git diff --exit-code -- docs/generated docs/uat/skenario.json
+      - run: psql "$TEST_PG_URL/postgres" -c "create database rticert owner rticert_owner"
+      - run: npm run db:migrate && npm run db:migrate && npm run db:seed:synthetic
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Uji pemulihan
+        run: |
+          psql "$TEST_PG_URL/postgres" -c "create database rticert_restore"
+          SOURCE_URL="$TEST_PG_URL/rticert" RESTORE_URL="$TEST_PG_URL/rticert_restore" scripts/restore-drill.sh
+      - if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: hasil-uji
+          path: test-results
+          retention-days: 7
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - run: |
+          "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner .
