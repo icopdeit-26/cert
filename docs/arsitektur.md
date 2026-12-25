@@ -19,7 +19,7 @@ flowchart TB
 | Keputusan | Alasan |
 |---|---|
 | Drizzle, bukan Prisma | Setiap transaksi harus membawa identitas untuk Row Level Security. Drizzle memudahkan ini, tidak memerlukan mesin biner, dan sudah dipakai CAMSRTI. |
-| Antrean di PostgreSQL | Hostinger Business tidak mendukung proses latar yang berjalan terus. Cron memanggil antrean setiap menit. |
+| Antrean di PostgreSQL | Hostinger Business tidak mendukung proses latar yang berjalan terus. Antrean dikerjakan sesaat setelah pemicunya, dan cron tiap 30 menit menjadi cadangan. |
 | PDF disimpan di database | Paket hosting tidak memiliki penyimpanan objek privat. Satu PDF sekitar 60 KB, jadi 10.000 sertifikat memerlukan sekitar 600 MB. Tinjau pemindahan ke penyimpanan objek pada volume itu. |
 | scrypt bawaan Node | Setara rekomendasi OWASP tanpa modul biner yang berisiko gagal di hosting bersama. |
 | Token verifikasi disimpan apa adanya | Token tercetak pada sertifikat dan harus dapat dibagikan ulang. Tabelnya tertutup RLS dan publik hanya dapat memanggil satu fungsi per token. |

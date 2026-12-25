@@ -1,53 +1,77 @@
 # Deployment ke Hostinger Business dan Neon
 
-## Syarat sebelum mulai
+## Keadaan saat ini (25 Desember 2026)
 
-1. **Slot Node.js.** Akun hosting sudah memakai 5 situs Node.js, sama dengan batas paket Business/Unlimited. Pilih salah satu: naik ke paket Cloud, memindahkan satu aplikasi, atau menghentikan situs yang tidak dipakai.
-2. **Kapasitas proses.** Semua situs berbagi batas proses akun. Ukur pemakaian setelah RTI CERT berjalan karena kelebihan proses menimbulkan galat 503.
-3. Persetujuan pemilik untuk pembuatan situs, DNS, database, dan SMTP.
+| Bagian | Keadaan |
+|---|---|
+| Situs, DNS, SSL `cert.rtiinstitute.id` | Aktif di akun Hostinger yang sama dengan aplikasi RTI lain |
+| Aplikasi | Dipasang dari arsip kode. Selama variabel wajib belum lengkap, seluruh halaman menampilkan "sedang disiapkan" (503) |
+| Database | Proyek Neon `rti-cert`, Singapura, PostgreSQL 16, database `rticert`. Skema terpasang dan sidiknya sama dengan migrasi. Belum ada data |
+| Akun runtime `rticert_app` | Dibuat tanpa kata sandi, jadi belum dapat dipakai masuk |
 
 ## 1. Database Neon
 
-Buat database terpisah untuk staging dan produksi. Jalankan sebagai pemilik database:
+Buat database terpisah untuk staging dan produksi. Untuk lingkungan baru, jalankan sebagai pemilik database:
 
 ```sql
-CREATE ROLE rticert_app LOGIN PASSWORD '<acak>' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
+CREATE ROLE rticert_app LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
 ```
 
-Dari komputer operator, dengan `DIRECT_URL` berisi koneksi langsung milik pemilik:
+Lalu dari komputer operator, dengan `DIRECT_URL` berisi koneksi langsung milik pemilik: `npm ci && npm run db:migrate`. Skrip menolak berjalan bila akun aplikasi adalah pemilik skema atau dapat melewati RLS. Migrasi berikutnya di produksi memakai perintah yang sama.
+
+Kata sandi `rticert_app` dibuat pemilik di Neon Console: **Branches → production → Roles → rticert_app → Reset password**. Jangan membuat akun aplikasi lewat tombol "Add role" karena akun dari sana mewarisi hak yang melewati RLS.
+
+Data referensi, peran, dan izin terisi sendiri saat aplikasi pertama kali menyala dengan konfigurasi lengkap. Katalog 2027 diimpor terpisah dan masuk sebagai draf:
 
 ```bash
-npm ci
-npm run db:migrate
-npm run db:seed:reference
 npm run catalog:import -- <path>/master-catalog-2027.json            # pratinjau
-npm run catalog:import -- <path>/master-catalog-2027.json --apply    # disimpan sebagai draf
-ADMIN_EMAIL=... ADMIN_NAME="..." npm run admin:provision
+npm run catalog:import -- <path>/master-catalog-2027.json --apply
 ```
 
-Skrip migrasi menolak berjalan bila akun aplikasi adalah pemilik skema atau dapat melewati RLS. **Jangan** memuat data sintetis di produksi.
+**Jangan** memuat data sintetis di produksi.
 
-## 2. Situs dan variabel
+### Batas paket gratis
 
-Buat situs Node.js `cert.rtiinstitute.id` di hPanel: Next.js, Node 22 atau 24, skrip build `build`, sumber GitHub `icopdeit-26/cert` cabang `main`. Matikan deploy otomatis sampai seluruh gerbang P0 lulus.
+Paket gratis Neon memberi 100 CU-jam per proyek per bulan, dan database berhenti sampai bulan berikutnya bila jatah habis. Database tidur setelah 5 menit tanpa kueri. Cron tiap menit membuatnya tidak pernah tidur dan memakai sekitar 180 CU-jam, jadi pakai jadwal 30 menit. Riwayat pemulihan paket ini hanya 6 jam; go-live membutuhkan paket berbayar atau pencadangan terjadwal.
 
-Isi variabel sesuai `.env.example`, kecuali `DIRECT_URL`. `DATABASE_URL` memakai akun `rticert_app` dan `sslmode=verify-full`. Setiap rahasia dibuat terpisah dengan `openssl rand -hex 32` dan berbeda antara staging dan produksi. Mengganti `TOTP_ENCRYPTION_KEY` membuat semua MFA terdaftar tidak dapat dibaca.
+## 2. Variabel lingkungan
+
+Isi di hPanel pada situs `cert.rtiinstitute.id`. Pakai nilai berbeda untuk setiap rahasia dan setiap lingkungan.
+
+| Variabel | Isi |
+|---|---|
+| `APP_URL` | `https://cert.rtiinstitute.id` |
+| `DATABASE_URL` | Alamat koneksi dari Neon untuk akun `rticert_app`, database `rticert`, dengan pooling |
+| `AUTH_SECRET`, `TOTP_ENCRYPTION_KEY`, `AUTH_RATE_LIMIT_SECRET`, `CRON_SECRET` | Masing-masing hasil `openssl rand -hex 32` yang berbeda |
+| `ADMIN_EMAIL`, `ADMIN_NAME` | Penerima undangan Super Administrator pertama. Boleh dihapus setelah akun aktif |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Akun pengirim email. Tanpa ini email ditahan, tidak hilang |
+| `INTEGRATION_API_SECRET` | Opsional. Tanpa ini API integrasi tertutup |
+
+`DIRECT_URL` tidak boleh diisi di hPanel. Aplikasi menolak `DATABASE_URL` milik akun selain `rticert_app` dan selalu memeriksa sertifikat server. Mengganti `TOTP_ENCRYPTION_KEY` membuat semua MFA terdaftar tidak dapat dibaca.
+
+`GET /api/ready` menyebut nama variabel yang belum benar, tanpa menampilkan nilainya.
 
 Variabel penyimpanan objek dan kunci tanda tangan sertifikat pada mandat belum dipakai karena PDF disimpan di database dan sertifikat tidak ditandatangani secara elektronik.
 
-## 3. DNS dan HTTPS
+## 3. Rilis berikutnya
+
+Rilis dibangun dari `main` setelah PR ditinjau dan CI lulus: Next.js, Node 22, skrip build `build`, direktori hasil `.next`. Deploy otomatis tidak aktif; jangan menyalakannya sampai seluruh gerbang P0 lulus. Untuk memasang langsung dari GitHub, beri aplikasi Hostinger akses ke `icopdeit-26/cert` di hPanel.
+
+Enam situs Node.js berbagi batas proses akun (120 menurut Hostinger). Saat semuanya diakses bersamaan pada 25 Desember 2026 terukur 78 thread, dan keenamnya tetap menjawab. Bila situs RTI lain mulai menjawab 503 setelah RTI CERT berjalan, hentikan RTI CERT lebih dulu.
+
+## 4. DNS dan HTTPS
 
 Subdomain dibuat bersama situsnya di hPanel. Jangan mengubah catatan `@`, `www`, `cams`, `trainlive`, MX, SPF, atau DKIM. Aktifkan SSL dan pengalihan HTTPS.
 
-## 4. Cron
+## 5. Cron
 
-Jalankan setiap menit dari berkas di luar folder publik, dengan `APP_URL` dan `CRON_SECRET` dari berkas lingkungan berizin 600:
+Email dan penerbitan dikerjakan sesaat setelah pemicunya. Cron menjadi cadangan untuk percobaan ulang, pengingat, dan sertifikat kedaluwarsa. Jalankan tiap 30 menit dari berkas di luar folder publik, dengan `APP_URL` dan `CRON_SECRET` dari berkas lingkungan berizin 600:
 
 ```bash
 node /home/<akun>/rticert-cron/run-jobs.mjs
 ```
 
-## 5. Verifikasi
+## 6. Verifikasi
 
 1. `GET /api/ready` menjawab `ready` dan semua pemeriksaan bernilai benar.
 2. Masuk sebagai Super Administrator, daftarkan MFA, simpan kode pemulihan.

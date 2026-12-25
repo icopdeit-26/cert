@@ -9,7 +9,7 @@ const fill = (text: string, vars: Record<string, string>) => text.replace(/\{\{(
 /** Email dicatat dan dijadwalkan dalam transaksi pemanggil. Kunci idempotensi mencegah kiriman ganda. */
 export async function queueEmail(db: Db, mail: Mail): Promise<boolean> {
   const [template] = await db.select().from(notificationTemplates).where(eq(notificationTemplates.code, mail.template));
-  if (!template) throw new Error(`Template notifikasi ${mail.template} belum tersedia. Jalankan db:seed:reference.`);
+  if (!template) throw new Error(`Template notifikasi ${mail.template} belum tersedia. Jalankan ulang aplikasi supaya data referensi terisi.`);
   if (!template.active) return false;
   const [row] = await db.insert(notifications).values({
     templateCode: mail.template, recipientEmail: mail.to, participantId: mail.participantId ?? null, attachmentCertificateId: mail.certificateId ?? null,
