@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0b1f3a;
+  --color-navy-deep: #071528;
+  --color-royal: #1b4b8a;
+  --color-amber: #f59a0b;
+  --color-ember: #b84a06;
+  --color-gold: #7e5f22;
+  --color-ink: #0b1f3a;
+  --color-muted: #51607a;
+  --color-line: #dfe5ee;
+  --color-wash: #f5f7fb;
+  --color-ok: #0f6b52;
+  --color-warn: #8a5300;
+  --color-bad: #a4262c;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  html { font-family: var(--font-sans); color: var(--color-ink); background: #fff; -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 560; letter-spacing: -0.012em; line-height: 1.18; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-royal); outline-offset: 2px; border-radius: 4px; }
+  a { text-underline-offset: 3px; }
+  button, summary { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  /* Lengkung asimetris dan heksagon adalah bahasa bentuk RTI Institute. */
+  .hero-arc { background: var(--color-navy); color: #fff; border-radius: 0 0 0 clamp(3rem, 11vw, 9rem); position: relative; overflow: hidden; isolation: isolate; }
+  .hero-arc::after, .hex-lines::after {
+    content: ""; position: absolute; z-index: -1; right: -7rem; top: -8rem; width: 30rem; aspect-ratio: 0.866; opacity: 0.5; pointer-events: none;
+    background: conic-gradient(from 210deg, #f9570a, #f59a0b, #fbd306, #f9570a);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%, 50% 0, 50% 9%, 8% 30%, 8% 70%, 50% 91%, 92% 70%, 92% 30%, 50% 9%);
+  }
+  .panel { background: #fff; border: 1px solid var(--color-line); border-radius: 0.6rem 1.7rem 0.6rem 1.7rem; }
+  .panel-head { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem; white-space: nowrap; transition: background-color 0.15s, border-color 0.15s; border: 1px solid transparent; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--color-navy); color: #fff; } .btn-primary:hover:not(:disabled) { background: var(--color-royal); }
+  .btn-accent { background: var(--color-amber); color: var(--color-navy-deep); } .btn-accent:hover:not(:disabled) { background: #ffb02e; }
+  .btn-line { background: #fff; border-color: #b9c5d6; color: var(--color-navy); } .btn-line:hover:not(:disabled) { border-color: var(--color-navy); }
+  .btn-bad { background: #fff; border-color: #dcb1b3; color: var(--color-bad); } .btn-bad:hover:not(:disabled) { background: #fdf3f3; }
+  .btn-sm { min-height: 2.25rem; padding: 0 0.85rem; font-size: 0.86rem; }
+  @media (pointer: coarse) { .btn-sm { min-height: 2.75rem; } }
+  .input { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.8rem; border: 1px solid #b4c0d1; border-radius: 0.6rem; background: #fff; font-size: 1rem; color: var(--color-ink); }
+  .input:focus { outline: 2px solid var(--color-royal); outline-offset: 0; border-color: var(--color-royal); }
+  textarea.input { min-height: 6rem; } input[type="checkbox"], input[type="radio"] { width: 1.15rem; height: 1.15rem; accent-color: var(--color-royal); flex: none; }
+  .label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; } .hint { font-size: 0.85rem; color: var(--color-muted); margin-top: 0.3rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+  .badge::before { content: ""; width: 0.6rem; aspect-ratio: 0.866; background: currentColor; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .notice { border-left: 3px solid var(--color-royal); background: var(--color-wash); padding: 0.8rem 1rem; border-radius: 0 1rem 1rem 0; font-size: 0.94rem; }
+  .notice-bad { border-color: var(--color-bad); background: #fdf4f4; } .notice-ok { border-color: var(--color-ok); background: #f1f9f6; } .notice-warn { border-color: var(--color-amber); background: #fff9ee; }
+
+  .table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  .table th { text-align: left; font-weight: 600; font-size: 0.82rem; color: var(--color-muted); padding: 0.65rem 1.25rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .table td { padding: 0.75rem 1.25rem; border-bottom: 1px solid #edf1f6; vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; } .table tbody tr:hover { background: #fafbfd; } .table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  /* Bila wadahnya sempit, setiap baris menjadi blok berlabel. Batasnya mengikuti jumlah kolom, bukan lebar layar. */
+  .table-box { container-type: inline-size; position: relative; overflow-x: auto; }
+  @container (max-width: 38rem) {
+    .table.t-few thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table.t-few, .table.t-few tbody, .table.t-few tr, .table.t-few td { display: block; width: 100%; } .table.t-few tr { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--color-line); } .table.t-few tr:last-child { border-bottom: 0; }
+    .table.t-few td { padding: 0.2rem 0; border: 0; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; overflow-wrap: anywhere; } .table.t-few .num { text-align: left; }
+    .table.t-few td::before { content: attr(data-label); font-size: 0.82rem; color: var(--color-muted); } .table.t-few td[data-label=""] { grid-template-columns: 1fr; } .table.t-few td[data-label=""]::before { display: none; }
+  }
+  @container (max-width: 50rem) {
+    .table.t-some thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table.t-some, .table.t-some tbody, .table.t-some tr, .table.t-some td { display: block; width: 100%; } .table.t-some tr { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--color-line); } .table.t-some tr:last-child { border-bottom: 0; }
+    .table.t-some td { padding: 0.2rem 0; border: 0; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; overflow-wrap: anywhere; } .table.t-some .num { text-align: left; }
+    .table.t-some td::before { content: attr(data-label); font-size: 0.82rem; color: var(--color-muted); } .table.t-some td[data-label=""] { grid-template-columns: 1fr; } .table.t-some td[data-label=""]::before { display: none; }
+  }
+  @container (max-width: 64rem) {
+    .table.t-many thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table.t-many, .table.t-many tbody, .table.t-many tr, .table.t-many td { display: block; width: 100%; } .table.t-many tr { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--color-line); } .table.t-many tr:last-child { border-bottom: 0; }
+    .table.t-many td { padding: 0.2rem 0; border: 0; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; overflow-wrap: anywhere; } .table.t-many .num { text-align: left; }
+    .table.t-many td::before { content: attr(data-label); font-size: 0.82rem; color: var(--color-muted); } .table.t-many td[data-label=""] { grid-template-columns: 1fr; } .table.t-many td[data-label=""]::before { display: none; }
+  }
+  .nav-link { display: flex; align-items: center; gap: 0.65rem; min-height: 2.6rem; padding: 0 0.8rem; border-radius: 0.5rem 1rem 0.5rem 1rem; color: #33445f; font-size: 0.93rem; font-weight: 500; }
+  .nav-link:hover { background: var(--color-wash); } .nav-link[aria-current="page"] { background: var(--color-navy); color: #fff; }
+  .tab { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.2rem; margin-right: 1.3rem; border-bottom: 3px solid transparent; color: var(--color-muted); font-weight: 600; white-space: nowrap; } .tab[aria-current="page"] { color: var(--color-navy); border-color: var(--color-amber); }
+  meter { width: 100%; height: 0.5rem; border-radius: 99px; } meter::-webkit-meter-bar { background: #e7ecf3; border: 0; height: 0.5rem; border-radius: 99px; } meter::-webkit-meter-optimum-value { background: var(--color-royal); border-radius: 99px; } meter::-moz-meter-bar { background: var(--color-royal); }
+  dialog { margin: auto; border: 0; padding: 0; width: min(34rem, calc(100vw - 2rem)); } dialog::backdrop { background: rgb(7 21 40 / 0.5); }
+}

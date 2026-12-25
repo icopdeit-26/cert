@@ -1,0 +1,1780 @@
+[
+ {
+  "code": "UAT-M01-01",
+  "module": "M01",
+  "scenario": "Membuka daftar organisasi dan unit",
+  "expected": "Data tampil tanpa galat pada tiga ukuran layar",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M01-02",
+  "module": "M01",
+  "scenario": "Mengubah profil RTI Institute sebagai Super Administrator",
+  "expected": "Perubahan tersimpan dan tercatat di audit",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M01-03",
+  "module": "M01",
+  "scenario": "Menambah cabang baru",
+  "expected": "Cabang muncul pada daftar unit",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M01-04",
+  "module": "M01",
+  "scenario": "Manajer Training membuka formulir organisasi baru",
+  "expected": "Halaman dijawab tidak ditemukan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M01-05",
+  "module": "M01",
+  "scenario": "Mengarsipkan unit yang tidak dipakai",
+  "expected": "Unit hilang dari daftar aktif",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M02-01",
+  "module": "M02",
+  "scenario": "Menambah perusahaan dengan kode unik",
+  "expected": "Perusahaan tersimpan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M02-02",
+  "module": "M02",
+  "scenario": "Memakai kode perusahaan yang sudah ada",
+  "expected": "Sistem menolak dan menjelaskan kodenya sudah ada",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M02-03",
+  "module": "M02",
+  "scenario": "Tanggal akhir kontrak sebelum awal kontrak",
+  "expected": "Sistem menolak isian",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M02-04",
+  "module": "M02",
+  "scenario": "Menambah kontak dari halaman perusahaan",
+  "expected": "Kontak muncul pada perusahaan yang sama",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M02-05",
+  "module": "M02",
+  "scenario": "Mengosongkan dasar pemrosesan data",
+  "expected": "Nilai dan sertifikat tertutup bagi portal perusahaan",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M02-06",
+  "module": "M02",
+  "scenario": "Mengunduh daftar perusahaan ke Excel",
+  "expected": "Berkas berisi data sesuai saringan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M03-01",
+  "module": "M03",
+  "scenario": "Menambah peserta dan memperoleh nomor otomatis",
+  "expected": "Nomor PST unik terbentuk",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M03-02",
+  "module": "M03",
+  "scenario": "Memakai email peserta lain",
+  "expected": "Sistem menolak email ganda",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M03-03",
+  "module": "M03",
+  "scenario": "Mencari peserta berdasarkan nama, email, dan institusi",
+  "expected": "Hasil sesuai kata kunci",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M03-04",
+  "module": "M03",
+  "scenario": "Membuka profil lengkap peserta",
+  "expected": "Sertifikat, pendaftaran, dan riwayat tampil",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M03-05",
+  "module": "M03",
+  "scenario": "Mengundang peserta ke portal",
+  "expected": "Email undangan masuk antrean satu kali",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M03-06",
+  "module": "M03",
+  "scenario": "Dua petugas menyimpan data yang sama bersamaan",
+  "expected": "Penyimpanan kedua ditolak dengan penjelasan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M03-07",
+  "module": "M03",
+  "scenario": "Melihat catatan persetujuan pemrosesan data",
+  "expected": "Versi dan waktu persetujuan tampil",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M04-01",
+  "module": "M04",
+  "scenario": "Menambah instruktur beserta keahlian",
+  "expected": "Instruktur tersedia pada pilihan kelas",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M04-02",
+  "module": "M04",
+  "scenario": "Super Administrator mengirim perubahan honorarium",
+  "expected": "Nilai honorarium tidak berubah",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M04-03",
+  "module": "M04",
+  "scenario": "Membuka data instruktur tanpa izin honorarium",
+  "expected": "Kolom honorarium tidak dikirim ke peramban",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M04-04",
+  "module": "M04",
+  "scenario": "Mencatat cuti instruktur lalu menjadwalkannya",
+  "expected": "Sistem menolak dan menyebut rentang tidak tersedia",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M04-05",
+  "module": "M04",
+  "scenario": "Melihat rata-rata penilaian instruktur di laporan",
+  "expected": "Angka sama dengan rata-rata evaluasi",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M04-06",
+  "module": "M04",
+  "scenario": "Instruktur kedua membuka kelas milik instruktur lain",
+  "expected": "Kelas tidak terlihat",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M05-01",
+  "module": "M05",
+  "scenario": "Menambah asesor dengan lisensi aktif",
+  "expected": "Asesor dapat ditugaskan ke kelas",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M05-02",
+  "module": "M05",
+  "scenario": "Asesmen oleh asesor yang lisensinya habis",
+  "expected": "Kelayakan kompetensi tidak terpenuhi",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M05-03",
+  "module": "M05",
+  "scenario": "Asesor membuka kelas yang ditugaskan",
+  "expected": "Hanya bagian yang diizinkan yang tampil",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M05-04",
+  "module": "M05",
+  "scenario": "Asesor mencoba mengubah nilai ujian",
+  "expected": "Tindakan ditolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M06-01",
+  "module": "M06",
+  "scenario": "Membuat program sebagai draf",
+  "expected": "Program belum tampil bagi publik",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M06-02",
+  "module": "M06",
+  "scenario": "Menerbitkan program",
+  "expected": "Program dapat dipakai untuk kelas publik",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M06-03",
+  "module": "M06",
+  "scenario": "Menambah silabus berurutan",
+  "expected": "Urutan tampil di halaman publik",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M06-04",
+  "module": "M06",
+  "scenario": "Mengimpor katalog 2027 dalam mode pratinjau",
+  "expected": "318 program terbaca tanpa perubahan data",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M06-05",
+  "module": "M06",
+  "scenario": "Mengimpor katalog dua kali dengan --apply",
+  "expected": "Tidak ada program ganda",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M06-06",
+  "module": "M06",
+  "scenario": "Menghubungkan program dengan skema sertifikat",
+  "expected": "Kelayakan memakai aturan skema tersebut",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M07-01",
+  "module": "M07",
+  "scenario": "Membuat kerangka dan kompetensi",
+  "expected": "Kompetensi dapat dipilih pada program",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M07-02",
+  "module": "M07",
+  "scenario": "Memetakan kompetensi ke program",
+  "expected": "Kompetensi tampil di Learning Passport setelah selesai",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M07-03",
+  "module": "M07",
+  "scenario": "Memetakan kompetensi yang sama dua kali",
+  "expected": "Sistem menolak data ganda",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M07-04",
+  "module": "M07",
+  "scenario": "Kompetensi tercetak pada sertifikat",
+  "expected": "Nama kompetensi sesuai pemetaan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M08-01",
+  "module": "M08",
+  "scenario": "Menambah referensi industri dan jabatan",
+  "expected": "Referensi tersimpan menurut kelompok",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M08-02",
+  "module": "M08",
+  "scenario": "Mengubah format nomor tanpa {URUT}",
+  "expected": "Sistem menolak format",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M08-03",
+  "module": "M08",
+  "scenario": "Mengubah template email",
+  "expected": "Email berikutnya memakai isi baru",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M08-04",
+  "module": "M08",
+  "scenario": "Menonaktifkan template email",
+  "expected": "Email jenis itu tidak dikirim",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M08-05",
+  "module": "M08",
+  "scenario": "Mengubah nama penerbit",
+  "expected": "Hanya sertifikat baru yang memakai nama tersebut",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M09-01",
+  "module": "M09",
+  "scenario": "Membuat rencana bulanan per program",
+  "expected": "Rencana tersimpan",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M09-02",
+  "module": "M09",
+  "scenario": "Membuat rencana ganda untuk bulan dan program yang sama",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M09-03",
+  "module": "M09",
+  "scenario": "Mengisi bulan 13",
+  "expected": "Sistem menolak isian",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M09-04",
+  "module": "M09",
+  "scenario": "Mengunduh rencana tahunan",
+  "expected": "Berkas Excel sesuai data",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M10-01",
+  "module": "M10",
+  "scenario": "Membuka kalender bulan berjalan",
+  "expected": "Sesi tampil pada tanggal yang benar",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M10-02",
+  "module": "M10",
+  "scenario": "Menyaring kalender menurut instruktur",
+  "expected": "Hanya sesi instruktur itu yang tampil",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M10-03",
+  "module": "M10",
+  "scenario": "Menjadwalkan instruktur pada dua kelas bersamaan",
+  "expected": "Sistem menolak dan menyebut kelas yang bentrok",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M10-04",
+  "module": "M10",
+  "scenario": "Memakai ruang yang sama pada jam yang sama",
+  "expected": "Sistem menolak dan menyebut kelas yang bentrok",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M10-05",
+  "module": "M10",
+  "scenario": "Mengubah jam sesi mendatang",
+  "expected": "Seluruh peserta terkonfirmasi mendapat email perubahan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M10-06",
+  "module": "M10",
+  "scenario": "Mengekspor kalender ke .ics",
+  "expected": "Jadwal terbuka di Google Calendar dengan jam WIB yang tepat",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M10-07",
+  "module": "M10",
+  "scenario": "Pengingat tiga hari sebelum kelas",
+  "expected": "Setiap peserta menerima satu email",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M11-01",
+  "module": "M11",
+  "scenario": "Membuat kelas publik dan korporat",
+  "expected": "Kelas korporat wajib memiliki perusahaan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M11-02",
+  "module": "M11",
+  "scenario": "Menurunkan kapasitas di bawah jumlah peserta",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M11-03",
+  "module": "M11",
+  "scenario": "Kapasitas kelas melebihi kapasitas ruang",
+  "expected": "Sistem menolak dan menyebut kapasitas ruang",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M11-04",
+  "module": "M11",
+  "scenario": "Sesi berada di luar rentang tanggal kelas",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M11-05",
+  "module": "M11",
+  "scenario": "Menutup kelas lewat formulir ubah kelas",
+  "expected": "Sistem mengarahkan ke tombol Tutup kelas",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M11-06",
+  "module": "M11",
+  "scenario": "Mengarsipkan kelas yang memiliki peserta",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M11-07",
+  "module": "M11",
+  "scenario": "Seluruh halaman kelas pada ponsel, tablet, dan laptop",
+  "expected": "Tidak ada bagian yang melebar keluar layar",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M12-01",
+  "module": "M12",
+  "scenario": "Mendaftarkan peserta melalui email",
+  "expected": "Pendaftaran berstatus menunggu keputusan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M12-02",
+  "module": "M12",
+  "scenario": "Mendaftarkan peserta yang sama dua kali",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M12-03",
+  "module": "M12",
+  "scenario": "Peserta mendaftar sendiri dari portal",
+  "expected": "Pendaftaran masuk dan nomor registrasi tampil",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M12-04",
+  "module": "M12",
+  "scenario": "Lima pendaftaran serentak pada dua kursi",
+  "expected": "Dua menunggu keputusan, tiga masuk daftar tunggu",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M12-05",
+  "module": "M12",
+  "scenario": "Mendaftar kelas korporat perusahaan lain",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M12-06",
+  "module": "M12",
+  "scenario": "Pendaftaran setelah kelas dimulai",
+  "expected": "Portal menolak pendaftaran",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M12-07",
+  "module": "M12",
+  "scenario": "Perusahaan mendaftarkan beberapa pegawai sekaligus",
+  "expected": "Semua tersimpan atau semua batal",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M13-01",
+  "module": "M13",
+  "scenario": "Mengonfirmasi pendaftaran",
+  "expected": "Peserta menerima email konfirmasi",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M13-02",
+  "module": "M13",
+  "scenario": "Mengonfirmasi melebihi kapasitas",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M13-03",
+  "module": "M13",
+  "scenario": "Menolak pendaftaran tanpa alasan",
+  "expected": "Sistem meminta alasan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M13-04",
+  "module": "M13",
+  "scenario": "Mengganti peserta terkonfirmasi",
+  "expected": "Pengganti langsung terkonfirmasi tanpa menambah kursi",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M13-05",
+  "module": "M13",
+  "scenario": "Mengganti peserta yang sudah hadir",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M13-06",
+  "module": "M13",
+  "scenario": "Melihat riwayat keputusan pendaftaran",
+  "expected": "Setiap perubahan memuat pelaku dan waktu",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M14-01",
+  "module": "M14",
+  "scenario": "Menambah ruang beserta kapasitas dan peralatan",
+  "expected": "Ruang dapat dipilih pada kelas",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M14-02",
+  "module": "M14",
+  "scenario": "Tautan pertemuan daring",
+  "expected": "Hanya terlihat oleh pengajar dan peserta kelas",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M14-03",
+  "module": "M14",
+  "scenario": "Mengisi checklist persiapan",
+  "expected": "Checklist tersimpan pada kelas",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M14-04",
+  "module": "M14",
+  "scenario": "Mengisi tautan tanpa https",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M15-01",
+  "module": "M15",
+  "scenario": "Mencatat kehadiran manual seluruh peserta",
+  "expected": "Status tersimpan per sesi",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M15-02",
+  "module": "M15",
+  "scenario": "Memvalidasi sesi yang belum lengkap",
+  "expected": "Sistem menyebut jumlah peserta tanpa catatan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M15-03",
+  "module": "M15",
+  "scenario": "Mengubah kehadiran setelah divalidasi",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M15-04",
+  "module": "M15",
+  "scenario": "Check-in lewat QR di ponsel",
+  "expected": "Kehadiran tercatat dengan sumber QR",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M15-05",
+  "module": "M15",
+  "scenario": "Memakai QR yang sudah kedaluwarsa",
+  "expected": "Sistem meminta QR terbaru",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M15-06",
+  "module": "M15",
+  "scenario": "Memindai QR kelas yang tidak diikuti",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M15-07",
+  "module": "M15",
+  "scenario": "Check-in lebih dari 15 menit setelah mulai",
+  "expected": "Status terlambat",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M15-08",
+  "module": "M15",
+  "scenario": "Persentase kehadiran sebagian sesi",
+  "expected": "Hadir satu dari dua sesi menghasilkan 50%",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M16-01",
+  "module": "M16",
+  "scenario": "Mengunggah modul PDF",
+  "expected": "Peserta terkonfirmasi dapat mengunduh",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M16-02",
+  "module": "M16",
+  "scenario": "Mengunggah berkas .exe yang diganti nama menjadi .pdf",
+  "expected": "Sistem menolak berdasarkan isi berkas",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M16-03",
+  "module": "M16",
+  "scenario": "Membuka materi setelah masa akses berakhir",
+  "expected": "Materi tidak tersedia",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M16-04",
+  "module": "M16",
+  "scenario": "Peserta kelas lain membuka alamat berkas",
+  "expected": "Halaman dijawab tidak ditemukan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M16-05",
+  "module": "M16",
+  "scenario": "Materi khusus satu kelas",
+  "expected": "Tidak terlihat oleh kelas lain pada program yang sama",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M17-01",
+  "module": "M17",
+  "scenario": "Menutup kelas sebelum sesi selesai",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M17-02",
+  "module": "M17",
+  "scenario": "Menutup kelas sebelum kehadiran divalidasi",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M17-03",
+  "module": "M17",
+  "scenario": "Menutup kelas dengan berita acara",
+  "expected": "Riwayat belajar seluruh peserta terbentuk",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M17-04",
+  "module": "M17",
+  "scenario": "Mengubah nilai setelah kelas ditutup",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M17-05",
+  "module": "M17",
+  "scenario": "Menutup kelas saat masih ada pendaftaran menunggu",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M18-01",
+  "module": "M18",
+  "scenario": "Peserta mengisi evaluasi pada hari terakhir",
+  "expected": "Evaluasi tersimpan satu kali",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M18-02",
+  "module": "M18",
+  "scenario": "Mengisi evaluasi sebelum hari terakhir",
+  "expected": "Formulir belum tersedia",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M18-03",
+  "module": "M18",
+  "scenario": "Melihat ringkasan dan masukan tanpa nama",
+  "expected": "Rata-rata, NPS, dan masukan tampil",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M18-04",
+  "module": "M18",
+  "scenario": "Mengisi evaluasi milik peserta lain",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M18-05",
+  "module": "M18",
+  "scenario": "Laporan efektivitas membandingkan pre-test dan post-test",
+  "expected": "Kenaikan nilai sesuai perhitungan manual",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M18-06",
+  "module": "M18",
+  "scenario": "Peserta menerima email permintaan evaluasi",
+  "expected": "Email terkirim setelah kelas ditutup",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M19-01",
+  "module": "M19",
+  "scenario": "Mencatat nilai ujian akhir seluruh peserta",
+  "expected": "Nilai tersimpan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M19-02",
+  "module": "M19",
+  "scenario": "Memasukkan nilai 101",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M19-03",
+  "module": "M19",
+  "scenario": "Memasukkan nilai desimal dengan koma",
+  "expected": "Nilai 55,5 tersimpan benar",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M19-04",
+  "module": "M19",
+  "scenario": "Nilai akhir tanpa ujian akhir",
+  "expected": "Sistem memakai post-test",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M19-05",
+  "module": "M19",
+  "scenario": "Membuat rubrik penilaian praktik",
+  "expected": "Rubrik tersimpan",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M20-01",
+  "module": "M20",
+  "scenario": "Menambah soal pilihan ganda",
+  "expected": "Kunci harus sama dengan salah satu pilihan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M20-02",
+  "module": "M20",
+  "scenario": "Mengunduh soal ke Excel",
+  "expected": "Kunci jawaban tidak ikut diunduh",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M20-03",
+  "module": "M20",
+  "scenario": "Peserta membaca tabel soal",
+  "expected": "Tidak ada data yang terlihat",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M20-04",
+  "module": "M20",
+  "scenario": "Mengubah soal saat ujian berlangsung",
+  "expected": "Ujian yang sudah dimulai tidak berubah",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M20-05",
+  "module": "M20",
+  "scenario": "Soal diacak antarpeserta",
+  "expected": "Urutan soal dan pilihan berbeda",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M21-01",
+  "module": "M21",
+  "scenario": "Memulai ujian di dalam jadwal",
+  "expected": "Waktu berjalan dan soal tampil",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M21-02",
+  "module": "M21",
+  "scenario": "Membuka kembali ujian yang sedang berjalan",
+  "expected": "Melanjutkan percobaan yang sama",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M21-03",
+  "module": "M21",
+  "scenario": "Mengumpulkan ujian pilihan ganda",
+  "expected": "Nilai langsung dihitung",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M21-04",
+  "module": "M21",
+  "scenario": "Melebihi batas percobaan",
+  "expected": "Sistem menolak",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M21-05",
+  "module": "M21",
+  "scenario": "Waktu habis saat peserta masih mengerjakan",
+  "expected": "Jawaban terkumpul otomatis",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M21-06",
+  "module": "M21",
+  "scenario": "Koneksi terputus sementara",
+  "expected": "Jawaban disimpan ulang setelah tersambung",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M21-07",
+  "module": "M21",
+  "scenario": "Ujian memuat esai",
+  "expected": "Hasil menunggu penilaian pengajar",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M21-08",
+  "module": "M21",
+  "scenario": "Memberi nilai esai melebihi bobot",
+  "expected": "Sistem menolak",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M22-01",
+  "module": "M22",
+  "scenario": "Asesor memutuskan kompeten beserta bukti",
+  "expected": "Keputusan tersimpan dan kelayakan terpenuhi",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M22-02",
+  "module": "M22",
+  "scenario": "Keputusan tanpa bukti yang cukup",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M22-03",
+  "module": "M22",
+  "scenario": "Peserta mengajukan banding dalam 14 hari",
+  "expected": "Banding berstatus ditinjau",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M22-04",
+  "module": "M22",
+  "scenario": "Banding kedua untuk keputusan yang sama",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M22-05",
+  "module": "M22",
+  "scenario": "Asesor mengubah keputusan final tanpa banding",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M23-01",
+  "module": "M23",
+  "scenario": "Skema kompetensi tanpa dasar kewenangan",
+  "expected": "Sistem menolak penyimpanan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M23-02",
+  "module": "M23",
+  "scenario": "Skema atas nama mitra tanpa nama mitra",
+  "expected": "Sistem menolak penyimpanan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M23-03",
+  "module": "M23",
+  "scenario": "Kewenangan penerbitan sudah berakhir",
+  "expected": "Pengajuan dan penerbitan berhenti",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M23-04",
+  "module": "M23",
+  "scenario": "Mengubah masa berlaku skema",
+  "expected": "Sertifikat lama tidak berubah",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M23-05",
+  "module": "M23",
+  "scenario": "Skema tanpa masa berlaku",
+  "expected": "Sertifikat tertulis tanpa batas waktu",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M24-01",
+  "module": "M24",
+  "scenario": "Kehadiran di bawah ambang",
+  "expected": "Peserta tidak dapat diajukan dan alasannya tampil",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M24-02",
+  "module": "M24",
+  "scenario": "Nilai di bawah ambang",
+  "expected": "Peserta tidak dapat diajukan dan alasannya tampil",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M24-03",
+  "module": "M24",
+  "scenario": "Aturan pembayaran belum terpenuhi",
+  "expected": "Peserta tidak dapat diajukan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M24-04",
+  "module": "M24",
+  "scenario": "Aturan program prasyarat",
+  "expected": "Hanya peserta yang menyelesaikan prasyarat yang lolos",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M24-05",
+  "module": "M24",
+  "scenario": "Aturan evaluasi terisi",
+  "expected": "Peserta tanpa evaluasi tidak lolos",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M24-06",
+  "module": "M24",
+  "scenario": "Aturan data peserta lengkap",
+  "expected": "Peserta tanpa telepon atau institusi tidak lolos",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M24-07",
+  "module": "M24",
+  "scenario": "Mengirim ID peserta tidak layak langsung ke server",
+  "expected": "Server menolak seluruh pengajuan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M25-01",
+  "module": "M25",
+  "scenario": "Maker mengajukan peserta yang layak",
+  "expected": "Pengajuan berstatus menunggu pemeriksaan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M25-02",
+  "module": "M25",
+  "scenario": "Maker memeriksa pengajuannya sendiri",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M25-03",
+  "module": "M25",
+  "scenario": "Checker menyetujui pengajuan yang ia periksa",
+  "expected": "Sistem menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M25-04",
+  "module": "M25",
+  "scenario": "Mengubah status langsung di database dengan akun aplikasi",
+  "expected": "Database menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M25-05",
+  "module": "M25",
+  "scenario": "Menolak tanpa alasan",
+  "expected": "Sistem meminta alasan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M25-06",
+  "module": "M25",
+  "scenario": "Alasan terisi lalu menekan setujui",
+  "expected": "Sistem menahan dan meminta kejelasan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M25-07",
+  "module": "M25",
+  "scenario": "Mengajukan ulang setelah ditolak",
+  "expected": "Putaran kedua melewati pemeriksaan lagi",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M25-08",
+  "module": "M25",
+  "scenario": "Mengubah nama pada pengajuan yang sedang diperiksa",
+  "expected": "Database menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M26-01",
+  "module": "M26",
+  "scenario": "Merancang template mendatar dan tegak",
+  "expected": "Pratinjau PDF sesuai orientasi",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M26-02",
+  "module": "M26",
+  "scenario": "Perancang menerbitkan rancangannya sendiri",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M26-03",
+  "module": "M26",
+  "scenario": "Menerbitkan versi baru",
+  "expected": "Sertifikat lama tetap memakai versi lama",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M26-04",
+  "module": "M26",
+  "scenario": "Memilih warna utama yang terlalu terang",
+  "expected": "Sistem menolak karena kontras",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M26-05",
+  "module": "M26",
+  "scenario": "Template tanpa penandatangan",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M26-06",
+  "module": "M26",
+  "scenario": "Logo mitra pada skema RTI",
+  "expected": "Logo mitra tidak dicetak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M26-07",
+  "module": "M26",
+  "scenario": "Nama peserta sangat panjang",
+  "expected": "Ukuran huruf menyesuaikan tanpa terpotong",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M27-01",
+  "module": "M27",
+  "scenario": "Menerbitkan satu sertifikat",
+  "expected": "Nomor, QR, hash, dan email terbentuk",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M27-02",
+  "module": "M27",
+  "scenario": "Menerbitkan enam sertifikat sekaligus",
+  "expected": "Semua terbit dengan nomor berurutan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M27-03",
+  "module": "M27",
+  "scenario": "Menekan terbitkan dua kali serentak",
+  "expected": "Tidak ada sertifikat ganda",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M27-04",
+  "module": "M27",
+  "scenario": "Menerbitkan sebelum disetujui",
+  "expected": "Sistem dan database menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M27-05",
+  "module": "M27",
+  "scenario": "Empat puluh permintaan nomor serentak",
+  "expected": "Seluruh nomor unik",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M27-06",
+  "module": "M27",
+  "scenario": "Mengunduh PDF dari portal",
+  "expected": "Hash berkas sama dengan catatan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M27-07",
+  "module": "M27",
+  "scenario": "Mencetak PDF ukuran A4",
+  "expected": "QR terbaca dari hasil cetak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M27-08",
+  "module": "M27",
+  "scenario": "Menerbitkan lebih dari 25 sertifikat",
+  "expected": "Sisanya dikerjakan antrean",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M27-09",
+  "module": "M27",
+  "scenario": "Email sertifikat memuat lampiran PDF",
+  "expected": "Lampiran terbuka dan hash-nya cocok",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M28-01",
+  "module": "M28",
+  "scenario": "Memindai QR sertifikat aktif",
+  "expected": "Halaman menampilkan asli dan berlaku",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-02",
+  "module": "M28",
+  "scenario": "Memindai QR sertifikat dicabut",
+  "expected": "Halaman menampilkan sudah dicabut",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-03",
+  "module": "M28",
+  "scenario": "Memeriksa nomor dengan nama yang salah",
+  "expected": "Tidak ada informasi yang terbuka",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-04",
+  "module": "M28",
+  "scenario": "Token acak yang tidak dikenal",
+  "expected": "Halaman menampilkan tidak ditemukan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-05",
+  "module": "M28",
+  "scenario": "Halaman publik tidak memuat kontak peserta",
+  "expected": "Email dan telepon tidak ada di halaman",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-06",
+  "module": "M28",
+  "scenario": "Lebih dari 60 pemeriksaan dalam 10 menit",
+  "expected": "Permintaan berikutnya dibatasi",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M28-07",
+  "module": "M28",
+  "scenario": "Memeriksa berkas PDF yang diubah",
+  "expected": "Halaman menyatakan berkas berbeda",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-08",
+  "module": "M28",
+  "scenario": "Membuka hasil dalam bahasa Inggris",
+  "expected": "Seluruh keterangan berbahasa Inggris",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M28-09",
+  "module": "M28",
+  "scenario": "Nama disamarkan lewat pengaturan",
+  "expected": "Halaman menampilkan inisial",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M29-01",
+  "module": "M29",
+  "scenario": "Menangguhkan lalu memulihkan sertifikat",
+  "expected": "Status publik mengikuti",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M29-02",
+  "module": "M29",
+  "scenario": "Mencabut sertifikat",
+  "expected": "Status permanen dan tidak dapat dipulihkan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M29-03",
+  "module": "M29",
+  "scenario": "Menghapus sertifikat dengan akun aplikasi",
+  "expected": "Database menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M29-04",
+  "module": "M29",
+  "scenario": "Mengubah nama pada sertifikat terbit",
+  "expected": "Database menolak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M29-05",
+  "module": "M29",
+  "scenario": "Sertifikat melewati masa berlaku",
+  "expected": "Status berubah otomatis menjadi kedaluwarsa",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M29-06",
+  "module": "M29",
+  "scenario": "Penerbitan ulang karena koreksi nama",
+  "expected": "Nomor baru terbit dan yang lama digantikan",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M29-07",
+  "module": "M29",
+  "scenario": "Melihat riwayat sertifikat",
+  "expected": "Seluruh peristiwa beserta pelakunya tampil",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M30-01",
+  "module": "M30",
+  "scenario": "Pengingat 90, 60, 30, dan 7 hari",
+  "expected": "Setiap pengingat terkirim satu kali",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M30-02",
+  "module": "M30",
+  "scenario": "Peserta meminta perpanjangan",
+  "expected": "Permintaan tampil di beranda maker",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M30-03",
+  "module": "M30",
+  "scenario": "Meminta perpanjangan lebih dari 90 hari sebelum berakhir",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M30-04",
+  "module": "M30",
+  "scenario": "Perpanjangan dengan poin CPD kurang",
+  "expected": "Sistem menolak dan menyebut jumlah poin",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M30-05",
+  "module": "M30",
+  "scenario": "Perpanjangan sebelum masa berlaku habis",
+  "expected": "Masa berlaku baru dihitung dari tanggal akhir lama",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M30-06",
+  "module": "M30",
+  "scenario": "Perpanjangan yang disetujui",
+  "expected": "Sertifikat baru terbit dan yang lama digantikan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M31-01",
+  "module": "M31",
+  "scenario": "Membuat akun peserta dan memverifikasi email",
+  "expected": "Akun aktif setelah tautan dibuka",
+  "evidence": "tests/e2e/account.spec.ts"
+ },
+ {
+  "code": "UAT-M31-02",
+  "module": "M31",
+  "scenario": "Memperbarui profil profesional",
+  "expected": "Perubahan tersimpan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M31-03",
+  "module": "M31",
+  "scenario": "Peserta membuka halaman staf",
+  "expected": "Diarahkan kembali ke portal",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M31-04",
+  "module": "M31",
+  "scenario": "Peserta membaca data peserta lain di database",
+  "expected": "Tidak ada data yang terlihat",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M31-05",
+  "module": "M31",
+  "scenario": "Peserta mengubah nilai atau status sendiri",
+  "expected": "Database menolak",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M31-06",
+  "module": "M31",
+  "scenario": "Menarik persetujuan informasi program",
+  "expected": "Catatan penarikan tersimpan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M31-07",
+  "module": "M31",
+  "scenario": "Menavigasi portal hanya dengan papan ketik",
+  "expected": "Semua tindakan dapat dijangkau dan fokus terlihat",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M31-08",
+  "module": "M31",
+  "scenario": "Pemeriksaan aksesibilitas otomatis WCAG 2.2 AA",
+  "expected": "Tidak ada pelanggaran pada halaman yang diuji",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M32-01",
+  "module": "M32",
+  "scenario": "Total jam belajar",
+  "expected": "Sama dengan jumlah riwayat",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M32-02",
+  "module": "M32",
+  "scenario": "Kompetensi dari program yang selesai",
+  "expected": "Tampil di Learning Passport",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M32-03",
+  "module": "M32",
+  "scenario": "Poin CPD setelah kelas ditutup",
+  "expected": "Bertambah sesuai program",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M32-04",
+  "module": "M32",
+  "scenario": "Rekomendasi program lanjutan",
+  "expected": "Berasal dari kategori yang sama dan belum diikuti",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M33-01",
+  "module": "M33",
+  "scenario": "Perusahaan A melihat pegawai perusahaan B",
+  "expected": "Tidak ada data yang terlihat",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M33-02",
+  "module": "M33",
+  "scenario": "Perusahaan A menulis data atas nama perusahaan B",
+  "expected": "Database menolak",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M33-03",
+  "module": "M33",
+  "scenario": "Menambah pegawai satu per satu",
+  "expected": "Pegawai tersimpan pada perusahaannya",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M33-04",
+  "module": "M33",
+  "scenario": "Mengunggah daftar pegawai dengan satu baris salah",
+  "expected": "Tidak ada data yang tersimpan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M33-05",
+  "module": "M33",
+  "scenario": "Mengunduh laporan pelatihan pegawai",
+  "expected": "Hanya memuat pegawai sendiri",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M33-06",
+  "module": "M33",
+  "scenario": "Mengunduh sertifikat pegawai",
+  "expected": "Berhasil bila dasar pemrosesan data tercatat",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M33-07",
+  "module": "M33",
+  "scenario": "Mengajukan pelatihan in-house",
+  "expected": "Tiket diterima RTI Institute",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M33-08",
+  "module": "M33",
+  "scenario": "Email pegawai sudah terdaftar di perusahaan lain",
+  "expected": "Ditolak tanpa mengungkap perusahaan tersebut",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M34-01",
+  "module": "M34",
+  "scenario": "Mengirim email lewat SMTP",
+  "expected": "Email diterima server tujuan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M34-02",
+  "module": "M34",
+  "scenario": "SMTP belum diatur",
+  "expected": "Email ditahan dan terkirim setelah SMTP diatur",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M34-03",
+  "module": "M34",
+  "scenario": "Server email menolak sementara",
+  "expected": "Dicoba ulang sampai lima kali",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M34-04",
+  "module": "M34",
+  "scenario": "Pekerjaan yang sama dijalankan dua kali",
+  "expected": "Email tidak terkirim ganda",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M34-05",
+  "module": "M34",
+  "scenario": "Menjadwalkan ulang pekerjaan gagal",
+  "expected": "Pekerjaan kembali masuk antrean",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M34-06",
+  "module": "M34",
+  "scenario": "Mengirim lewat SMTP RTI Institute yang asli",
+  "expected": "Email masuk kotak masuk, bukan spam",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M35-01",
+  "module": "M35",
+  "scenario": "Peserta mengajukan koreksi nama",
+  "expected": "Tiket terbentuk dengan prioritas tinggi",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M35-02",
+  "module": "M35",
+  "scenario": "Tiket melewati tenggat",
+  "expected": "Tiket ditandai lewat",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M35-03",
+  "module": "M35",
+  "scenario": "Menyelesaikan tiket tanpa keterangan",
+  "expected": "Sistem menolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M35-04",
+  "module": "M35",
+  "scenario": "Pelanggan menilai penyelesaian",
+  "expected": "Nilai tersimpan satu kali",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M35-05",
+  "module": "M35",
+  "scenario": "Peserta menerima email perubahan status",
+  "expected": "Email masuk antrean",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M36-01",
+  "module": "M36",
+  "scenario": "Mencatat invoice dan status pembayaran",
+  "expected": "Referensi tersimpan",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M36-02",
+  "module": "M36",
+  "scenario": "Menandai peserta lunas atau dijamin",
+  "expected": "Aturan kelayakan pembayaran terpenuhi",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M36-03",
+  "module": "M36",
+  "scenario": "Pendapatan sebelum direkonsiliasi",
+  "expected": "Tidak dihitung di dasbor",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M36-04",
+  "module": "M36",
+  "scenario": "Petugas keuangan mengubah nilai ujian",
+  "expected": "Tindakan ditolak",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M37-01",
+  "module": "M37",
+  "scenario": "Beranda setiap peran staf",
+  "expected": "Hanya pekerjaan sesuai izinnya yang tampil",
+  "evidence": "tests/e2e/pages.spec.ts"
+ },
+ {
+  "code": "UAT-M37-02",
+  "module": "M37",
+  "scenario": "Menyaring dasbor per program, perusahaan, dan instruktur",
+  "expected": "Angka mengikuti saringan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M37-03",
+  "module": "M37",
+  "scenario": "Membuka laporan dari angka dasbor",
+  "expected": "Saringan terbawa",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M37-04",
+  "module": "M37",
+  "scenario": "Angka tanpa data",
+  "expected": "Tertulis belum ada data, bukan nol yang menyesatkan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M37-05",
+  "module": "M37",
+  "scenario": "Tingkat penyelesaian dan kehadiran",
+  "expected": "Sama dengan perhitungan manual",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M37-06",
+  "module": "M37",
+  "scenario": "Waktu buka dasbor dengan data satu tahun",
+  "expected": "Kurang dari 3 detik pada hosting produksi",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M38-01",
+  "module": "M38",
+  "scenario": "Delapan laporan dengan semua saringan",
+  "expected": "Berjalan dan kolomnya sesuai judul",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M38-02",
+  "module": "M38",
+  "scenario": "Mengunduh laporan ke Excel",
+  "expected": "Berkas terbuka di Microsoft Excel",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M38-03",
+  "module": "M38",
+  "scenario": "Teks yang diawali tanda sama dengan",
+  "expected": "Tidak dijalankan sebagai rumus",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M38-04",
+  "module": "M38",
+  "scenario": "Mengunduh laporan tanpa akun",
+  "expected": "Ditolak",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M38-05",
+  "module": "M38",
+  "scenario": "Setiap unduhan laporan",
+  "expected": "Tercatat di audit",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M39-01",
+  "module": "M39",
+  "scenario": "Mengirim hasil TrainLive dengan tanda tangan sah",
+  "expected": "Kehadiran dan nilai tersimpan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M39-02",
+  "module": "M39",
+  "scenario": "Tanda tangan salah atau kunci sistem lain",
+  "expected": "Ditolak",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M39-03",
+  "module": "M39",
+  "scenario": "Mengirim ulang dengan kunci idempotensi sama",
+  "expected": "Tidak ada data ganda",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M39-04",
+  "module": "M39",
+  "scenario": "Integrasi belum diaktifkan",
+  "expected": "Ditolak",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M39-05",
+  "module": "M39",
+  "scenario": "Menimpa kehadiran yang sudah divalidasi",
+  "expected": "Baris ditolak dan disebutkan",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M39-06",
+  "module": "M39",
+  "scenario": "Situs rtiinstitute.id membaca jadwal kelas",
+  "expected": "Hanya kelas publik terbuka yang dikirim",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M39-07",
+  "module": "M39",
+  "scenario": "Uji ujung ke ujung dengan TrainLive staging",
+  "expected": "Data cocok di kedua sistem",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M40-01",
+  "module": "M40",
+  "scenario": "Staf masuk pertama kali",
+  "expected": "Wajib mendaftarkan MFA dan menerima kode pemulihan",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M40-02",
+  "module": "M40",
+  "scenario": "Memakai kode TOTP yang sama dua kali",
+  "expected": "Percobaan kedua ditolak",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M40-03",
+  "module": "M40",
+  "scenario": "Delapan kali kata sandi salah",
+  "expected": "Akun terkunci 15 menit",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M40-04",
+  "module": "M40",
+  "scenario": "Email terdaftar dan tidak terdaftar saat gagal masuk",
+  "expected": "Pesannya sama",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M40-05",
+  "module": "M40",
+  "scenario": "Tautan atur ulang kata sandi dipakai dua kali",
+  "expected": "Percobaan kedua ditolak",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M40-06",
+  "module": "M40",
+  "scenario": "Menggabungkan peran maker dan checker",
+  "expected": "Sistem menolak",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M40-07",
+  "module": "M40",
+  "scenario": "Mengubah peran pengguna",
+  "expected": "Seluruh sesi pengguna berakhir",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M40-08",
+  "module": "M40",
+  "scenario": "Mengubah catatan audit di database",
+  "expected": "Halaman audit menunjukkan nomor yang rusak",
+  "evidence": "tests/workflow.test.ts"
+ },
+ {
+  "code": "UAT-M40-09",
+  "module": "M40",
+  "scenario": "Koneksi database tanpa identitas",
+  "expected": "Tidak ada satu baris pun yang terlihat",
+  "evidence": "tests/security.test.ts"
+ },
+ {
+  "code": "UAT-M40-10",
+  "module": "M40",
+  "scenario": "Memulihkan cadangan ke database kosong",
+  "expected": "Jumlah baris, audit, dan hash PDF cocok",
+  "evidence": "scripts/restore-drill.sh"
+ },
+ {
+  "code": "UAT-M40-11",
+  "module": "M40",
+  "scenario": "Mengimpor peserta dengan baris bermasalah",
+  "expected": "Baris valid tersimpan, lainnya dilaporkan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M40-12",
+  "module": "M40",
+  "scenario": "Mengimpor sertifikat historis tanpa persetujuan",
+  "expected": "Sertifikat tidak tersimpan",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M40-13",
+  "module": "M40",
+  "scenario": "Nomor sertifikat historis",
+  "expected": "Tetap sama setelah impor",
+  "evidence": "tests/operations.test.ts"
+ },
+ {
+  "code": "UAT-M40-14",
+  "module": "M40",
+  "scenario": "Mengakhiri sesi di perangkat lain",
+  "expected": "Perangkat lain harus masuk kembali",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M40-15",
+  "module": "M40",
+  "scenario": "Header keamanan pada halaman produksi",
+  "expected": "CSP, HSTS, dan nosniff aktif",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M40-16",
+  "module": "M40",
+  "scenario": "Rollback ke rilis sebelumnya",
+  "expected": "Aplikasi kembali berjalan tanpa kehilangan data",
+  "evidence": ""
+ },
+ {
+  "code": "UAT-M40-17",
+  "module": "M40",
+  "scenario": "Kunci CRON_SECRET salah",
+  "expected": "Permintaan ditolak",
+  "evidence": "tests/e2e/flow.spec.ts"
+ },
+ {
+  "code": "UAT-M40-18",
+  "module": "M40",
+  "scenario": "Mengatur ulang kata sandi lewat email",
+  "expected": "Kata sandi lama ditolak dan yang baru diterima",
+  "evidence": "tests/e2e/account.spec.ts"
+ }
+]

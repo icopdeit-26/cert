@@ -1,0 +1,41 @@
+# modul|nama|status (B berfungsi, S sebagian, X belum)|lokasi|yang belum ada
+M01|Organization Management|B|/app/data/organizations, /app/data/units|
+M02|Corporate Client Management|B|/app/data/clients, /app/data/contacts|
+M03|Participant Master Data|S|/app/data/participants, /app/peserta|Deteksi duplikat baru berdasarkan email, belum kemiripan nama
+M04|Instructor & Expert Management|B|/app/data/instructors, /app/data/availability|
+M05|Assessor Management|S|/app/data/assessors|Evaluasi kinerja asesor
+M06|Training Catalog Management|B|/app/data/programs, /app/data/syllabuses|
+M07|Competency Framework|S|/app/data/frameworks, /app/data/competencies|Learning pathway lintas program
+M08|Master Reference & Configuration|B|/app/data/references, /app/pengaturan|
+M09|Training Planning|S|/app/data/plans|Perbandingan target dan realisasi
+M10|Training Schedule & Calendar|S|/app/kalender, /api/kalender|Tampilan harian, mingguan, dan tahunan
+M11|Batch & Class Management|B|/app/data/batches, /app/kelas|
+M12|Participant Registration|S|/app/kelas, /portal/pelatihan, /korporat/pelatihan|Impor pendaftaran langsung ke kelas oleh staf
+M13|Enrollment & Approval|B|/app/kelas?bagian=peserta|
+M14|Venue & Resource Management|B|/app/data/venues|
+M15|Attendance Management|B|/app/kelas?bagian=kehadiran, /absen|
+M16|Training Material Management|S|/app/data/materials|Riwayat versi berkas otomatis
+M17|Training Execution Management|S|/app/kelas|Unggah dokumentasi kegiatan dan cetak berita acara
+M18|Training Evaluation|B|/portal/pelatihan, /app/kelas?bagian=evaluasi|
+M19|Assessment Management|B|/app/kelas?bagian=nilai, /app/data/assessment-templates|
+M20|Question Bank|B|/app/data/question-banks, /app/data/questions|
+M21|Examination Management|S|/app/data/exams, /portal/ujian, /app/ujian|Pemantauan peserta selama ujian berlangsung
+M22|Competency Assessment|B|/app/kelas?bagian=kompetensi|
+M23|Certification Scheme Management|B|/app/data/schemes, /app/data/rules|
+M24|Certification Eligibility Engine|S|src/lib/certification.ts|Aturan penyelesaian tugas dan unggah dokumen syarat
+M25|Certification Approval Workflow|B|/app/sertifikasi|
+M26|Certificate Template Designer|B|/app/template|
+M27|Digital Certificate Issuance|B|/app/sertifikasi?tahap=approved|
+M28|Certificate Verification|B|/verify, /api/v1/certificates|
+M29|Certificate Lifecycle Management|B|/app/sertifikat|
+M30|Renewal & Recertification|B|/portal/sertifikat, /app/sertifikat|
+M31|Participant Self-Service Portal|B|/portal|
+M32|Digital Learning Passport|S|/portal/paspor|Learning pathway
+M33|Corporate Client Portal|B|/korporat|
+M34|Communication & Notification Center|S|/app/antrean, /app/data/notification-templates|WhatsApp
+M35|Helpdesk & Service Request|S|/app/tiket, /portal/layanan|Eskalasi otomatis
+M36|Commercial Administration|B|/app/data/commercial|
+M37|Dashboard & Business Intelligence|S|/app, /portal, /korporat|Dasbor khusus mutu dan instruktur
+M38|Reporting & Document Management|S|/app/laporan|Laporan PDF, laporan terjadwal, dan penghapusan otomatis sesuai retensi
+M39|Integration Management|S|/api/v1, /app/data/integrations|Sisi pengirim TrainLive dan CAMSRTI, penarikan data RTICORE, dan SSO
+M40|System Administration, Security & Audit|S|/app/pengguna, /app/audit, /app/akun|Pencatatan insiden dan penghapusan otomatis sesuai retensi

@@ -1,0 +1,255 @@
+# modul|skenario|hasil yang diharapkan|bukti (W workflow, S security, O operations, F e2e flow, P e2e pages, A e2e account, R uji pemulihan, kosong = belum diuji)
+M01|Membuka daftar organisasi dan unit|Data tampil tanpa galat pada tiga ukuran layar|P
+M01|Mengubah profil RTI Institute sebagai Super Administrator|Perubahan tersimpan dan tercatat di audit|
+M01|Menambah cabang baru|Cabang muncul pada daftar unit|
+M01|Manajer Training membuka formulir organisasi baru|Halaman dijawab tidak ditemukan|
+M01|Mengarsipkan unit yang tidak dipakai|Unit hilang dari daftar aktif|
+M02|Menambah perusahaan dengan kode unik|Perusahaan tersimpan|
+M02|Memakai kode perusahaan yang sudah ada|Sistem menolak dan menjelaskan kodenya sudah ada|
+M02|Tanggal akhir kontrak sebelum awal kontrak|Sistem menolak isian|
+M02|Menambah kontak dari halaman perusahaan|Kontak muncul pada perusahaan yang sama|
+M02|Mengosongkan dasar pemrosesan data|Nilai dan sertifikat tertutup bagi portal perusahaan|S
+M02|Mengunduh daftar perusahaan ke Excel|Berkas berisi data sesuai saringan|
+M03|Menambah peserta dan memperoleh nomor otomatis|Nomor PST unik terbentuk|
+M03|Memakai email peserta lain|Sistem menolak email ganda|
+M03|Mencari peserta berdasarkan nama, email, dan institusi|Hasil sesuai kata kunci|
+M03|Membuka profil lengkap peserta|Sertifikat, pendaftaran, dan riwayat tampil|P
+M03|Mengundang peserta ke portal|Email undangan masuk antrean satu kali|
+M03|Dua petugas menyimpan data yang sama bersamaan|Penyimpanan kedua ditolak dengan penjelasan|O
+M03|Melihat catatan persetujuan pemrosesan data|Versi dan waktu persetujuan tampil|
+M04|Menambah instruktur beserta keahlian|Instruktur tersedia pada pilihan kelas|
+M04|Super Administrator mengirim perubahan honorarium|Nilai honorarium tidak berubah|O
+M04|Membuka data instruktur tanpa izin honorarium|Kolom honorarium tidak dikirim ke peramban|
+M04|Mencatat cuti instruktur lalu menjadwalkannya|Sistem menolak dan menyebut rentang tidak tersedia|
+M04|Melihat rata-rata penilaian instruktur di laporan|Angka sama dengan rata-rata evaluasi|
+M04|Instruktur kedua membuka kelas milik instruktur lain|Kelas tidak terlihat|S
+M05|Menambah asesor dengan lisensi aktif|Asesor dapat ditugaskan ke kelas|
+M05|Asesmen oleh asesor yang lisensinya habis|Kelayakan kompetensi tidak terpenuhi|
+M05|Asesor membuka kelas yang ditugaskan|Hanya bagian yang diizinkan yang tampil|
+M05|Asesor mencoba mengubah nilai ujian|Tindakan ditolak|
+M06|Membuat program sebagai draf|Program belum tampil bagi publik|
+M06|Menerbitkan program|Program dapat dipakai untuk kelas publik|
+M06|Menambah silabus berurutan|Urutan tampil di halaman publik|
+M06|Mengimpor katalog 2027 dalam mode pratinjau|318 program terbaca tanpa perubahan data|
+M06|Mengimpor katalog dua kali dengan --apply|Tidak ada program ganda|
+M06|Menghubungkan program dengan skema sertifikat|Kelayakan memakai aturan skema tersebut|W
+M07|Membuat kerangka dan kompetensi|Kompetensi dapat dipilih pada program|P
+M07|Memetakan kompetensi ke program|Kompetensi tampil di Learning Passport setelah selesai|F
+M07|Memetakan kompetensi yang sama dua kali|Sistem menolak data ganda|
+M07|Kompetensi tercetak pada sertifikat|Nama kompetensi sesuai pemetaan|
+M08|Menambah referensi industri dan jabatan|Referensi tersimpan menurut kelompok|P
+M08|Mengubah format nomor tanpa {URUT}|Sistem menolak format|
+M08|Mengubah template email|Email berikutnya memakai isi baru|
+M08|Menonaktifkan template email|Email jenis itu tidak dikirim|
+M09|Membuat rencana bulanan per program|Rencana tersimpan|P
+M09|Membuat rencana ganda untuk bulan dan program yang sama|Sistem menolak|
+M09|Mengisi bulan 13|Sistem menolak isian|
+M09|Mengunduh rencana tahunan|Berkas Excel sesuai data|
+M10|Membuka kalender bulan berjalan|Sesi tampil pada tanggal yang benar|P
+M10|Menyaring kalender menurut instruktur|Hanya sesi instruktur itu yang tampil|
+M10|Menjadwalkan instruktur pada dua kelas bersamaan|Sistem menolak dan menyebut kelas yang bentrok|W
+M10|Memakai ruang yang sama pada jam yang sama|Sistem menolak dan menyebut kelas yang bentrok|W
+M10|Mengubah jam sesi mendatang|Seluruh peserta terkonfirmasi mendapat email perubahan|W
+M10|Mengekspor kalender ke .ics|Jadwal terbuka di Google Calendar dengan jam WIB yang tepat|
+M10|Pengingat tiga hari sebelum kelas|Setiap peserta menerima satu email|O
+M11|Membuat kelas publik dan korporat|Kelas korporat wajib memiliki perusahaan|
+M11|Menurunkan kapasitas di bawah jumlah peserta|Sistem menolak|
+M11|Kapasitas kelas melebihi kapasitas ruang|Sistem menolak dan menyebut kapasitas ruang|
+M11|Sesi berada di luar rentang tanggal kelas|Sistem menolak|
+M11|Menutup kelas lewat formulir ubah kelas|Sistem mengarahkan ke tombol Tutup kelas|
+M11|Mengarsipkan kelas yang memiliki peserta|Sistem menolak|
+M12|Mendaftarkan peserta melalui email|Pendaftaran berstatus menunggu keputusan|W
+M12|Mendaftarkan peserta yang sama dua kali|Sistem menolak|W
+M12|Peserta mendaftar sendiri dari portal|Pendaftaran masuk dan nomor registrasi tampil|F
+M12|Lima pendaftaran serentak pada dua kursi|Dua menunggu keputusan, tiga masuk daftar tunggu|W
+M12|Mendaftar kelas korporat perusahaan lain|Sistem menolak|W
+M12|Pendaftaran setelah kelas dimulai|Portal menolak pendaftaran|
+M12|Perusahaan mendaftarkan beberapa pegawai sekaligus|Semua tersimpan atau semua batal|
+M13|Mengonfirmasi pendaftaran|Peserta menerima email konfirmasi|O
+M13|Mengonfirmasi melebihi kapasitas|Sistem menolak|W
+M13|Menolak pendaftaran tanpa alasan|Sistem meminta alasan|
+M13|Mengganti peserta terkonfirmasi|Pengganti langsung terkonfirmasi tanpa menambah kursi|W
+M13|Mengganti peserta yang sudah hadir|Sistem menolak|
+M13|Melihat riwayat keputusan pendaftaran|Setiap perubahan memuat pelaku dan waktu|
+M14|Menambah ruang beserta kapasitas dan peralatan|Ruang dapat dipilih pada kelas|P
+M14|Tautan pertemuan daring|Hanya terlihat oleh pengajar dan peserta kelas|S
+M14|Mengisi checklist persiapan|Checklist tersimpan pada kelas|
+M14|Mengisi tautan tanpa https|Sistem menolak|
+M15|Mencatat kehadiran manual seluruh peserta|Status tersimpan per sesi|F
+M15|Memvalidasi sesi yang belum lengkap|Sistem menyebut jumlah peserta tanpa catatan|W
+M15|Mengubah kehadiran setelah divalidasi|Sistem menolak|
+M15|Check-in lewat QR di ponsel|Kehadiran tercatat dengan sumber QR|W
+M15|Memakai QR yang sudah kedaluwarsa|Sistem meminta QR terbaru|W
+M15|Memindai QR kelas yang tidak diikuti|Sistem menolak|W
+M15|Check-in lebih dari 15 menit setelah mulai|Status terlambat|
+M15|Persentase kehadiran sebagian sesi|Hadir satu dari dua sesi menghasilkan 50%|W
+M16|Mengunggah modul PDF|Peserta terkonfirmasi dapat mengunduh|
+M16|Mengunggah berkas .exe yang diganti nama menjadi .pdf|Sistem menolak berdasarkan isi berkas|
+M16|Membuka materi setelah masa akses berakhir|Materi tidak tersedia|
+M16|Peserta kelas lain membuka alamat berkas|Halaman dijawab tidak ditemukan|
+M16|Materi khusus satu kelas|Tidak terlihat oleh kelas lain pada program yang sama|
+M17|Menutup kelas sebelum sesi selesai|Sistem menolak|
+M17|Menutup kelas sebelum kehadiran divalidasi|Sistem menolak|W
+M17|Menutup kelas dengan berita acara|Riwayat belajar seluruh peserta terbentuk|W
+M17|Mengubah nilai setelah kelas ditutup|Sistem menolak|W
+M17|Menutup kelas saat masih ada pendaftaran menunggu|Sistem menolak|
+M18|Peserta mengisi evaluasi pada hari terakhir|Evaluasi tersimpan satu kali|F
+M18|Mengisi evaluasi sebelum hari terakhir|Formulir belum tersedia|
+M18|Melihat ringkasan dan masukan tanpa nama|Rata-rata, NPS, dan masukan tampil|P
+M18|Mengisi evaluasi milik peserta lain|Sistem menolak|
+M18|Laporan efektivitas membandingkan pre-test dan post-test|Kenaikan nilai sesuai perhitungan manual|
+M18|Peserta menerima email permintaan evaluasi|Email terkirim setelah kelas ditutup|O
+M19|Mencatat nilai ujian akhir seluruh peserta|Nilai tersimpan|F
+M19|Memasukkan nilai 101|Sistem menolak|
+M19|Memasukkan nilai desimal dengan koma|Nilai 55,5 tersimpan benar|F
+M19|Nilai akhir tanpa ujian akhir|Sistem memakai post-test|
+M19|Membuat rubrik penilaian praktik|Rubrik tersimpan|P
+M20|Menambah soal pilihan ganda|Kunci harus sama dengan salah satu pilihan|
+M20|Mengunduh soal ke Excel|Kunci jawaban tidak ikut diunduh|
+M20|Peserta membaca tabel soal|Tidak ada data yang terlihat|S
+M20|Mengubah soal saat ujian berlangsung|Ujian yang sudah dimulai tidak berubah|
+M20|Soal diacak antarpeserta|Urutan soal dan pilihan berbeda|O
+M21|Memulai ujian di dalam jadwal|Waktu berjalan dan soal tampil|O
+M21|Membuka kembali ujian yang sedang berjalan|Melanjutkan percobaan yang sama|O
+M21|Mengumpulkan ujian pilihan ganda|Nilai langsung dihitung|O
+M21|Melebihi batas percobaan|Sistem menolak|O
+M21|Waktu habis saat peserta masih mengerjakan|Jawaban terkumpul otomatis|
+M21|Koneksi terputus sementara|Jawaban disimpan ulang setelah tersambung|
+M21|Ujian memuat esai|Hasil menunggu penilaian pengajar|O
+M21|Memberi nilai esai melebihi bobot|Sistem menolak|O
+M22|Asesor memutuskan kompeten beserta bukti|Keputusan tersimpan dan kelayakan terpenuhi|
+M22|Keputusan tanpa bukti yang cukup|Sistem menolak|
+M22|Peserta mengajukan banding dalam 14 hari|Banding berstatus ditinjau|
+M22|Banding kedua untuk keputusan yang sama|Sistem menolak|
+M22|Asesor mengubah keputusan final tanpa banding|Sistem menolak|
+M23|Skema kompetensi tanpa dasar kewenangan|Sistem menolak penyimpanan|O
+M23|Skema atas nama mitra tanpa nama mitra|Sistem menolak penyimpanan|
+M23|Kewenangan penerbitan sudah berakhir|Pengajuan dan penerbitan berhenti|
+M23|Mengubah masa berlaku skema|Sertifikat lama tidak berubah|
+M23|Skema tanpa masa berlaku|Sertifikat tertulis tanpa batas waktu|
+M24|Kehadiran di bawah ambang|Peserta tidak dapat diajukan dan alasannya tampil|W
+M24|Nilai di bawah ambang|Peserta tidak dapat diajukan dan alasannya tampil|W
+M24|Aturan pembayaran belum terpenuhi|Peserta tidak dapat diajukan|
+M24|Aturan program prasyarat|Hanya peserta yang menyelesaikan prasyarat yang lolos|
+M24|Aturan evaluasi terisi|Peserta tanpa evaluasi tidak lolos|
+M24|Aturan data peserta lengkap|Peserta tanpa telepon atau institusi tidak lolos|
+M24|Mengirim ID peserta tidak layak langsung ke server|Server menolak seluruh pengajuan|W
+M25|Maker mengajukan peserta yang layak|Pengajuan berstatus menunggu pemeriksaan|F
+M25|Maker memeriksa pengajuannya sendiri|Sistem menolak|W
+M25|Checker menyetujui pengajuan yang ia periksa|Sistem menolak|W
+M25|Mengubah status langsung di database dengan akun aplikasi|Database menolak|W
+M25|Menolak tanpa alasan|Sistem meminta alasan|W
+M25|Alasan terisi lalu menekan setujui|Sistem menahan dan meminta kejelasan|F
+M25|Mengajukan ulang setelah ditolak|Putaran kedua melewati pemeriksaan lagi|W
+M25|Mengubah nama pada pengajuan yang sedang diperiksa|Database menolak|W
+M26|Merancang template mendatar dan tegak|Pratinjau PDF sesuai orientasi|P
+M26|Perancang menerbitkan rancangannya sendiri|Sistem menolak|
+M26|Menerbitkan versi baru|Sertifikat lama tetap memakai versi lama|
+M26|Memilih warna utama yang terlalu terang|Sistem menolak karena kontras|
+M26|Template tanpa penandatangan|Sistem menolak|
+M26|Logo mitra pada skema RTI|Logo mitra tidak dicetak|
+M26|Nama peserta sangat panjang|Ukuran huruf menyesuaikan tanpa terpotong|
+M27|Menerbitkan satu sertifikat|Nomor, QR, hash, dan email terbentuk|F
+M27|Menerbitkan enam sertifikat sekaligus|Semua terbit dengan nomor berurutan|F
+M27|Menekan terbitkan dua kali serentak|Tidak ada sertifikat ganda|W
+M27|Menerbitkan sebelum disetujui|Sistem dan database menolak|W
+M27|Empat puluh permintaan nomor serentak|Seluruh nomor unik|W
+M27|Mengunduh PDF dari portal|Hash berkas sama dengan catatan|F
+M27|Mencetak PDF ukuran A4|QR terbaca dari hasil cetak|
+M27|Menerbitkan lebih dari 25 sertifikat|Sisanya dikerjakan antrean|
+M28|Memindai QR sertifikat aktif|Halaman menampilkan asli dan berlaku|F
+M28|Memindai QR sertifikat dicabut|Halaman menampilkan sudah dicabut|F
+M28|Memeriksa nomor dengan nama yang salah|Tidak ada informasi yang terbuka|F
+M28|Token acak yang tidak dikenal|Halaman menampilkan tidak ditemukan|F
+M28|Halaman publik tidak memuat kontak peserta|Email dan telepon tidak ada di halaman|F
+M28|Lebih dari 60 pemeriksaan dalam 10 menit|Permintaan berikutnya dibatasi|
+M28|Memeriksa berkas PDF yang diubah|Halaman menyatakan berkas berbeda|F
+M28|Membuka hasil dalam bahasa Inggris|Seluruh keterangan berbahasa Inggris|F
+M28|Nama disamarkan lewat pengaturan|Halaman menampilkan inisial|
+M29|Menangguhkan lalu memulihkan sertifikat|Status publik mengikuti|W
+M29|Mencabut sertifikat|Status permanen dan tidak dapat dipulihkan|W
+M29|Menghapus sertifikat dengan akun aplikasi|Database menolak|W
+M29|Mengubah nama pada sertifikat terbit|Database menolak|W
+M29|Sertifikat melewati masa berlaku|Status berubah otomatis menjadi kedaluwarsa|W
+M29|Penerbitan ulang karena koreksi nama|Nomor baru terbit dan yang lama digantikan|W
+M29|Melihat riwayat sertifikat|Seluruh peristiwa beserta pelakunya tampil|F
+M30|Pengingat 90, 60, 30, dan 7 hari|Setiap pengingat terkirim satu kali|
+M30|Peserta meminta perpanjangan|Permintaan tampil di beranda maker|
+M30|Meminta perpanjangan lebih dari 90 hari sebelum berakhir|Sistem menolak|
+M30|Perpanjangan dengan poin CPD kurang|Sistem menolak dan menyebut jumlah poin|
+M30|Perpanjangan sebelum masa berlaku habis|Masa berlaku baru dihitung dari tanggal akhir lama|
+M30|Perpanjangan yang disetujui|Sertifikat baru terbit dan yang lama digantikan|
+M31|Membuat akun peserta dan memverifikasi email|Akun aktif setelah tautan dibuka|A
+M31|Memperbarui profil profesional|Perubahan tersimpan|
+M31|Peserta membuka halaman staf|Diarahkan kembali ke portal|F
+M31|Peserta membaca data peserta lain di database|Tidak ada data yang terlihat|S
+M31|Peserta mengubah nilai atau status sendiri|Database menolak|S
+M31|Menarik persetujuan informasi program|Catatan penarikan tersimpan|
+M32|Total jam belajar|Sama dengan jumlah riwayat|
+M32|Kompetensi dari program yang selesai|Tampil di Learning Passport|F
+M32|Poin CPD setelah kelas ditutup|Bertambah sesuai program|
+M32|Rekomendasi program lanjutan|Berasal dari kategori yang sama dan belum diikuti|
+M33|Perusahaan A melihat pegawai perusahaan B|Tidak ada data yang terlihat|S
+M33|Perusahaan A menulis data atas nama perusahaan B|Database menolak|S
+M33|Menambah pegawai satu per satu|Pegawai tersimpan pada perusahaannya|
+M33|Mengunggah daftar pegawai dengan satu baris salah|Tidak ada data yang tersimpan|
+M33|Mengunduh laporan pelatihan pegawai|Hanya memuat pegawai sendiri|
+M33|Mengunduh sertifikat pegawai|Berhasil bila dasar pemrosesan data tercatat|F
+M33|Mengajukan pelatihan in-house|Tiket diterima RTI Institute|
+M33|Email pegawai sudah terdaftar di perusahaan lain|Ditolak tanpa mengungkap perusahaan tersebut|
+M34|Mengirim email lewat SMTP|Email diterima server tujuan|O
+M34|SMTP belum diatur|Email ditahan dan terkirim setelah SMTP diatur|O
+M34|Server email menolak sementara|Dicoba ulang sampai lima kali|O
+M34|Pekerjaan yang sama dijalankan dua kali|Email tidak terkirim ganda|O
+M34|Menjadwalkan ulang pekerjaan gagal|Pekerjaan kembali masuk antrean|
+M34|Mengirim lewat SMTP RTI Institute yang asli|Email masuk kotak masuk, bukan spam|
+M35|Peserta mengajukan koreksi nama|Tiket terbentuk dengan prioritas tinggi|F
+M35|Tiket melewati tenggat|Tiket ditandai lewat|
+M35|Menyelesaikan tiket tanpa keterangan|Sistem menolak|
+M35|Pelanggan menilai penyelesaian|Nilai tersimpan satu kali|
+M35|Peserta menerima email perubahan status|Email masuk antrean|
+M36|Mencatat invoice dan status pembayaran|Referensi tersimpan|P
+M36|Menandai peserta lunas atau dijamin|Aturan kelayakan pembayaran terpenuhi|
+M36|Pendapatan sebelum direkonsiliasi|Tidak dihitung di dasbor|
+M36|Petugas keuangan mengubah nilai ujian|Tindakan ditolak|
+M37|Beranda setiap peran staf|Hanya pekerjaan sesuai izinnya yang tampil|P
+M37|Menyaring dasbor per program, perusahaan, dan instruktur|Angka mengikuti saringan|O
+M37|Membuka laporan dari angka dasbor|Saringan terbawa|
+M37|Angka tanpa data|Tertulis belum ada data, bukan nol yang menyesatkan|
+M37|Tingkat penyelesaian dan kehadiran|Sama dengan perhitungan manual|
+M38|Delapan laporan dengan semua saringan|Berjalan dan kolomnya sesuai judul|O
+M38|Mengunduh laporan ke Excel|Berkas terbuka di Microsoft Excel|
+M38|Teks yang diawali tanda sama dengan|Tidak dijalankan sebagai rumus|O
+M38|Mengunduh laporan tanpa akun|Ditolak|F
+M38|Setiap unduhan laporan|Tercatat di audit|
+M39|Mengirim hasil TrainLive dengan tanda tangan sah|Kehadiran dan nilai tersimpan|O
+M39|Tanda tangan salah atau kunci sistem lain|Ditolak|O
+M39|Mengirim ulang dengan kunci idempotensi sama|Tidak ada data ganda|O
+M39|Integrasi belum diaktifkan|Ditolak|O
+M39|Menimpa kehadiran yang sudah divalidasi|Baris ditolak dan disebutkan|
+M39|Situs rtiinstitute.id membaca jadwal kelas|Hanya kelas publik terbuka yang dikirim|S
+M39|Uji ujung ke ujung dengan TrainLive staging|Data cocok di kedua sistem|
+M40|Staf masuk pertama kali|Wajib mendaftarkan MFA dan menerima kode pemulihan|F
+M40|Memakai kode TOTP yang sama dua kali|Percobaan kedua ditolak|S
+M40|Delapan kali kata sandi salah|Akun terkunci 15 menit|S
+M40|Email terdaftar dan tidak terdaftar saat gagal masuk|Pesannya sama|F
+M40|Tautan atur ulang kata sandi dipakai dua kali|Percobaan kedua ditolak|S
+M40|Menggabungkan peran maker dan checker|Sistem menolak|S
+M40|Mengubah peran pengguna|Seluruh sesi pengguna berakhir|
+M40|Mengubah catatan audit di database|Halaman audit menunjukkan nomor yang rusak|W
+M40|Koneksi database tanpa identitas|Tidak ada satu baris pun yang terlihat|S
+M40|Memulihkan cadangan ke database kosong|Jumlah baris, audit, dan hash PDF cocok|R
+M40|Mengimpor peserta dengan baris bermasalah|Baris valid tersimpan, lainnya dilaporkan|O
+M40|Mengimpor sertifikat historis tanpa persetujuan|Sertifikat tidak tersimpan|O
+M40|Nomor sertifikat historis|Tetap sama setelah impor|O
+M40|Mengakhiri sesi di perangkat lain|Perangkat lain harus masuk kembali|
+M40|Header keamanan pada halaman produksi|CSP, HSTS, dan nosniff aktif|
+M08|Mengubah nama penerbit|Hanya sertifikat baru yang memakai nama tersebut|
+M11|Seluruh halaman kelas pada ponsel, tablet, dan laptop|Tidak ada bagian yang melebar keluar layar|P
+M27|Email sertifikat memuat lampiran PDF|Lampiran terbuka dan hash-nya cocok|
+M31|Menavigasi portal hanya dengan papan ketik|Semua tindakan dapat dijangkau dan fokus terlihat|
+M31|Pemeriksaan aksesibilitas otomatis WCAG 2.2 AA|Tidak ada pelanggaran pada halaman yang diuji|P
+M37|Waktu buka dasbor dengan data satu tahun|Kurang dari 3 detik pada hosting produksi|
+M40|Rollback ke rilis sebelumnya|Aplikasi kembali berjalan tanpa kehilangan data|
+M40|Kunci CRON_SECRET salah|Permintaan ditolak|F
+M40|Mengatur ulang kata sandi lewat email|Kata sandi lama ditolak dan yang baru diterima|A
