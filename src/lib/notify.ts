@@ -21,4 +21,6 @@ export async function queueEmail(db: Db, mail: Mail): Promise<boolean> {
 }
 export async function enqueue(db: Db, type: string, payload: Record<string, unknown>, key: string, runAt = new Date()) {
   await db.insert(jobs).values({ type, payload, idempotencyKey: key, runAt }).onConflictDoNothing();
+  // Hanya terpasang di server (lihat startup.ts); skrip dan uji menjalankan antrean sendiri.
+  (globalThis as { rticertKick?: () => void }).rticertKick?.();
 }

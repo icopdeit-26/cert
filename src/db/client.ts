@@ -10,14 +10,20 @@ type DbScope = "staff" | "delivery" | "corporate" | "participant" | "public" | "
 /** Identitas yang diteruskan ke Row Level Security pada setiap transaksi. */
 export type DbIdentity = { scope: DbScope; userId?: string | null; participantId?: string | null; clientId?: string | null; instructorId?: string | null; assessorId?: string | null };
 
+const LOCAL = /@(localhost|127\.0\.0\.1)[:/]/;
+/** Koneksi jarak jauh selalu memeriksa sertifikat server, apa pun sslmode pada alamat yang disalin dari Neon. */
+export function secureUrl(raw: string): string {
+  if (LOCAL.test(raw)) return raw;
+  const url = new URL(raw);
+  if (["disable", "no-verify"].includes(url.searchParams.get("sslmode") ?? "")) throw new Error("DATABASE_URL jarak jauh tidak boleh mematikan SSL.");
+  url.searchParams.set("sslmode", "verify-full");
+  return url.toString();
+}
 const globals = globalThis as unknown as { rticertPool?: Pool };
 function pool() {
   if (!globals.rticertPool) {
-    const url = env.databaseUrl();
-    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-    if (!local && !/sslmode=verify-full/.test(url)) throw new Error("DATABASE_URL jarak jauh wajib memakai sslmode=verify-full.");
     // Akun Hostinger berbagi batas proses antarsitus, jadi pool dijaga kecil.
-    globals.rticertPool = new Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? 5), idleTimeoutMillis: 20_000, connectionTimeoutMillis: 10_000 });
+    globals.rticertPool = new Pool({ connectionString: secureUrl(env.databaseUrl()), max: Number(process.env.DB_POOL_MAX ?? 5), idleTimeoutMillis: 20_000, connectionTimeoutMillis: 10_000 });
   }
   return globals.rticertPool;
 }

@@ -1,12 +1,14 @@
 import { and, eq, sql } from "drizzle-orm";
 import { TOTP, Secret } from "otpauth";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { asPublic, asSystem, closeDb, withDb, type DbIdentity } from "@/db/client";
+import { asPublic, asSystem, closeDb, secureUrl, withDb, type DbIdentity } from "@/db/client";
 import * as s from "@/db/schema";
 import { checkPassword, consumeToken, issueRecoveryCodes, passwordProblem, sendAccountEmail, useRecoveryCode, verifyTotp } from "@/lib/account";
 import { decide, issueCertificate, submitBatch } from "@/lib/certification";
 import { decrypt, encrypt, hashPassword, verifyPassword } from "@/lib/crypto";
 import { CONFLICTING_ROLES, roleProblem, ROLES, type RoleCode } from "@/lib/rbac";
+import { configProblems } from "@/lib/setup";
+import { prepare } from "@/lib/startup";
 import { closeBatch, recordAttendance, saveResults, validateAttendance } from "@/lib/training";
 import { findToken, lookup, maskName } from "@/lib/verify";
 import { seedSynthetic, SYNTHETIC_PASSWORD, type Synthetic } from "../scripts/synthetic";
@@ -131,5 +133,31 @@ describe("matriks peran", () => {
     const stage = (c: string) => (ROLES[c as RoleCode].permissions as string[]).filter((p) => ["certification.submit", "certification.check", "certification.approve", "users.write"].includes(p)), codes = Object.keys(ROLES).filter((c) => ROLES[c as RoleCode].scope === "staff") as RoleCode[];
     for (const a of codes) for (const b of codes) if (a < b && new Set([...stage(a), ...stage(b)]).size > 1 && stage(a).length && stage(b).length) expect(roleProblem([a, b]), `${a}+${b}`).toMatch(/pemisahan tugas/);
     expect(CONFLICTING_ROLES.length).toBeGreaterThan(5); expect(roleProblem(["instructor", "executive"])).toMatch(/tidak dapat digabung/);
+  });
+});
+describe("konfigurasi server", () => {
+  const hex = (c: string) => c.repeat(64);
+  const good = { APP_URL: "https://cert.rtiinstitute.id", DATABASE_URL: "postgresql://rticert_app:rekaan@ep-uji-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require", AUTH_SECRET: hex("a"), TOTP_ENCRYPTION_KEY: hex("b"), AUTH_RATE_LIMIT_SECRET: hex("c"), CRON_SECRET: hex("d") };
+  it("menyebut variabel yang bermasalah dan menolak akun pemilik database", () => {
+    expect(configProblems(good)).toEqual([]);
+    expect(configProblems({})).toEqual(["DATABASE_URL", "APP_URL", "AUTH_SECRET", "TOTP_ENCRYPTION_KEY", "AUTH_RATE_LIMIT_SECRET", "CRON_SECRET"]);
+    expect(configProblems({ ...good, DATABASE_URL: good.DATABASE_URL.replace("rticert_app", "neondb_owner") })).toEqual(["DATABASE_URL"]);
+    expect(configProblems({ ...good, CRON_SECRET: good.AUTH_SECRET })).toEqual(["CRON_SECRET"]);
+    expect(configProblems({ ...good, INTEGRATION_API_SECRET: "pendek" })).toEqual(["INTEGRATION_API_SECRET"]);
+  });
+  it("koneksi jarak jauh selalu memeriksa sertifikat server", () => {
+    expect(new URL(secureUrl(good.DATABASE_URL)).searchParams.get("sslmode")).toBe("verify-full");
+    expect(new URL(secureUrl(good.DATABASE_URL.split("?")[0]!)).searchParams.get("sslmode")).toBe("verify-full");
+    expect(() => secureUrl(good.DATABASE_URL.replace("require", "disable"))).toThrow(/SSL/);
+  });
+  it("data referensi diisi sekali dan undangan administrator berhenti setelah ada yang aktif", async () => {
+    const invited = () => asSystem((db) => db.select({ email: s.users.email, status: s.users.status }).from(s.users).where(sql`${s.users.email} like 'pertama%'`).orderBy(s.users.email));
+    expect(await prepare({ ADMIN_EMAIL: "pertama@uji.example.invalid", ADMIN_NAME: "Pertama" })).toEqual({ seeded: false, invited: false }); expect(await invited()).toEqual([]);
+    await asSystem((db) => db.update(s.users).set({ deletedAt: new Date() }).where(sql`${s.users.id} in (select user_id from user_roles where role_code = 'super_admin')`));
+    expect((await prepare({ ADMIN_EMAIL: "Pertama-salah@uji.example.invalid", ADMIN_NAME: "Pertama" })).invited).toBe(true);
+    expect((await prepare({ ADMIN_EMAIL: "pertama@uji.example.invalid", ADMIN_NAME: "Pertama" })).invited).toBe(true);
+    expect((await prepare({ ADMIN_EMAIL: "pertama@uji.example.invalid", ADMIN_NAME: "Pertama" })).invited).toBe(false);
+    expect(await invited()).toEqual([{ email: "pertama-salah@uji.example.invalid", status: "disabled" }, { email: "pertama@uji.example.invalid", status: "invited" }]);
+    const live = await asSystem((db) => db.select({ id: s.authTokens.id }).from(s.authTokens).innerJoin(s.users, eq(s.users.id, s.authTokens.userId)).where(sql`${s.users.email} = 'pertama-salah@uji.example.invalid' and ${s.authTokens.usedAt} is null`)); expect(live).toEqual([]);
   });
 });

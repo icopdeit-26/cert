@@ -56,7 +56,8 @@ jobs:
       - name: Uji pemulihan
         run: |
           psql "$TEST_PG_URL/postgres" -c "create database rticert_restore"
-          SOURCE_URL="$TEST_PG_URL/rticert" RESTORE_URL="$TEST_PG_URL/rticert_restore" scripts/restore-drill.sh
+          # Alat klien harus seversi dengan server; pg_dump bawaan runner lebih baru.
+          docker run --rm --network host -v "$PWD/scripts:/s:ro" -e SOURCE_URL="$TEST_PG_URL/rticert" -e RESTORE_URL="$TEST_PG_URL/rticert_restore" postgres:16 /s/restore-drill.sh
       - if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -74,4 +75,4 @@ jobs:
           fetch-depth: 0
       - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
       - run: |
-          "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner .
+          "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner -v .

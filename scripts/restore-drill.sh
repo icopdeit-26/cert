@@ -6,6 +6,8 @@ umask 077
 : "${SOURCE_URL:?}" "${RESTORE_URL:?}"
 [ "$SOURCE_URL" != "$RESTORE_URL" ] || { echo "Sumber dan target tidak boleh sama." >&2; exit 1; }
 [ "$(psql "$RESTORE_URL" -XAtc "select count(*) from pg_tables where schemaname='public'")" = 0 ] || { echo "Target pemulihan tidak kosong." >&2; exit 1; }
+server=$(( $(psql "$RESTORE_URL" -XAtc "show server_version_num") / 10000 )); client=$(pg_dump --version | grep -oE '[0-9]+' | head -1)
+[ "$client" = "$server" ] || { echo "pg_dump versi $client tidak sama dengan server versi $server. Pakai alat klien PostgreSQL $server." >&2; exit 1; }
 dump=$(mktemp); trap 'rm -f "$dump"' EXIT
 start=$(date +%s)
 pg_dump "$SOURCE_URL" --format=custom --no-owner --no-privileges --file="$dump"
