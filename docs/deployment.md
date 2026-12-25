@@ -19,7 +19,13 @@ CREATE ROLE rticert_app LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
 
 Lalu dari komputer operator, dengan `DIRECT_URL` berisi koneksi langsung milik pemilik: `npm ci && npm run db:migrate`. Skrip menolak berjalan bila akun aplikasi adalah pemilik skema atau dapat melewati RLS. Migrasi berikutnya di produksi memakai perintah yang sama.
 
-Kata sandi `rticert_app` dibuat pemilik di Neon Console: **Branches → production → Roles → rticert_app → Reset password**. Jangan membuat akun aplikasi lewat tombol "Add role" karena akun dari sana mewarisi hak yang melewati RLS.
+Kata sandi `rticert_app` dibuat oleh pemilik proyek. Konsol Neon tidak dapat me-reset akun yang belum pernah punya kata sandi, jadi urutannya:
+
+1. Di **SQL Editor** (database `rticert`), jalankan `ALTER ROLE rticert_app WITH PASSWORD '<sementara, minimal 12 karakter campuran>';`
+2. Buka **Roles → rticert_app → Reset password** supaya nilai sementara diganti kata sandi acak.
+3. Buka **Connect**, pilih akun `rticert_app` dan database `rticert`, lalu salin alamatnya langsung ke `DATABASE_URL` di hPanel.
+
+Jangan membuat akun aplikasi lewat tombol "Add role" karena akun dari sana mewarisi hak yang melewati RLS.
 
 Data referensi, peran, dan izin terisi sendiri saat aplikasi pertama kali menyala dengan konfigurasi lengkap. Katalog 2027 diimpor terpisah dan masuk sebagai draf:
 
@@ -46,6 +52,12 @@ Isi di hPanel pada situs `cert.rtiinstitute.id`. Pakai nilai berbeda untuk setia
 | `ADMIN_EMAIL`, `ADMIN_NAME` | Penerima undangan Super Administrator pertama. Boleh dihapus setelah akun aktif |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Akun pengirim email. Tanpa ini email ditahan, tidak hilang |
 | `INTEGRATION_API_SECRET` | Opsional. Tanpa ini API integrasi tertutup |
+
+Membuat empat rahasia sekaligus di PowerShell (Windows):
+
+```powershell
+1..4 | % { $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ($b | % { $_.ToString('x2') }) -join '' }
+```
 
 `DIRECT_URL` tidak boleh diisi di hPanel. Aplikasi menolak `DATABASE_URL` milik akun selain `rticert_app` dan selalu memeriksa sertifikat server. Mengganti `TOTP_ENCRYPTION_KEY` membuat semua MFA terdaftar tidak dapat dibaca.
 
