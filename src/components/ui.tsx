@@ -6,10 +6,10 @@ export function Badge({ value }: { value: string }) {
 }
 export function PageHead({ title, intro, children, back }: { title: string; intro?: React.ReactNode; children?: React.ReactNode; back?: { href: string; label: string } }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+    <header className="page-heading mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
       <div className="min-w-0 max-w-3xl">
         {back && <Link href={back.href} className="mb-1.5 inline-block text-sm font-semibold text-royal hover:underline">← {back.label}</Link>}
-        <h1 className="text-[1.85rem] sm:text-[2.2rem]">{title}</h1>
+        <h1 className="text-[1.85rem] sm:text-[2.35rem]">{title}</h1>
         {intro && <div className="mt-1.5 text-muted">{intro}</div>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
@@ -25,7 +25,7 @@ export function Panel({ title, note, action, children, flush }: { title?: string
   );
 }
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="px-5 py-8 text-center text-muted">{children}</p>;
+  return <p className="px-5 py-10 text-center text-sm text-muted">{children}</p>;
 }
 export type Column<T> = { head: string; cell: (row: T) => React.ReactNode; num?: boolean };
 export function Table<T extends { id: string }>({ rows, columns, empty }: { rows: T[]; columns: Column<T>[]; empty: React.ReactNode }) {
@@ -76,5 +76,5 @@ export function Tabs({ items, current }: { items: { href: string; label: string;
   return <nav aria-label="Bagian" className="mb-6 flex overflow-x-auto border-b border-line">{items.map((t) => <Link key={t.key} href={t.href} className="tab" aria-current={t.key === current ? "page" : undefined}>{t.label}</Link>)}</nav>;
 }
 export function Brand({ light }: { light?: boolean }) {
-  return <span className="inline-flex items-center gap-2.5"><img src="/brand/rti-emblem.png" alt="" width={30} height={37} /><span className="leading-tight"><span className={`block font-serif text-lg font-semibold ${light ? "text-white" : "text-navy"}`}>RTI CERT</span><span className={`block text-xs ${light ? "text-white/75" : "text-muted"}`}>RTI Institute</span></span></span>;
+  return <span className="inline-flex items-center gap-2.5"><img src="/brand/rti-emblem.png" alt="" width={30} height={37} /><span className="leading-tight"><span className={`block text-lg font-extrabold tracking-tight ${light ? "text-white" : "text-navy"}`}>RTI CERT</span><span className={`block text-xs ${light ? "text-white/75" : "text-muted"}`}>RTI Institute</span></span></span>;
 }

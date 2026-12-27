@@ -1,16 +1,25 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Brand } from "@/components/ui";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
-      <div className="hero-arc hidden flex-col justify-between p-12 lg:flex lg:rounded-none lg:rounded-br-[9rem]">
-        <Link href="/"><Brand light /></Link>
-        <div className="max-w-lg pb-6"><p className="font-serif text-4xl leading-tight">Setiap sertifikat punya riwayat yang dapat diperiksa.</p>
-          <p className="mt-4 text-white/80">Dari pendaftaran, kehadiran, dan penilaian, sampai persetujuan pejabat berwenang.</p></div>
-        <Link href="/verify" className="w-fit font-semibold underline">Periksa keaslian sertifikat</Link>
-      </div>
-      <main className="flex flex-col justify-center px-5 py-10 sm:px-12"><div className="mb-8 lg:hidden"><Link href="/"><Brand /></Link></div>{children}</main>
+    <div className="auth-layout">
+      <aside className="auth-aside">
+        <Link href="/" className="w-fit"><Brand light /></Link>
+        <div className="auth-photo" aria-hidden="true">
+          <img src="/brand/cert-people.webp" alt="" width="1080" height="720" />
+        </div>
+        <div className="auth-message">
+          <p className="text-[clamp(1.65rem,2.5vw,2.65rem)] font-semibold leading-tight">Satu portal untuk perjalanan belajar Anda.</p>
+          <p className="mt-3 max-w-md text-white/85">Akses kelas, riwayat belajar dan sertifikat yang diterbitkan RTI Institute.</p>
+          <Link href="/verify" className="mt-6 inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4">Periksa keaslian sertifikat <ArrowRight size={19} aria-hidden="true" /></Link>
+        </div>
+      </aside>
+      <main className="auth-main">
+        <div className="mb-9 lg:hidden"><Link href="/"><Brand /></Link></div>
+        <div className="auth-content">{children}</div>
+      </main>
     </div>
   );
 }
