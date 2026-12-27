@@ -29,8 +29,9 @@ async function sendEmail(job: Job) {
   if (!n || n.status === "sent") return;
   let error: string | null = null;
   try {
-    const transport = nodemailer.createTransport({ host: smtp.host, port: smtp.port, secure: smtp.secure, auth: smtp.auth, requireTLS: !smtp.secure && !["localhost", "127.0.0.1"].includes(smtp.host), connectionTimeout: 10_000, socketTimeout: 20_000 });
-    await transport.sendMail({ from: smtp.from, to: n.recipientEmail, subject: n.subject, text: n.body, html: html(n.body), messageId: `<${n.id}@rticert>`, attachments: doc ? [{ filename: `Sertifikat ${doc.no.replace(/[^A-Za-z0-9]+/g, "-")}.pdf`, content: doc.content, contentType: "application/pdf" }] : [] });
+    const { from, ...options } = smtp;
+    const transport = nodemailer.createTransport(options);
+    await transport.sendMail({ from, to: n.recipientEmail, subject: n.subject, text: n.body, html: html(n.body), messageId: `<${n.id}@rticert>`, attachments: doc ? [{ filename: `Sertifikat ${doc.no.replace(/[^A-Za-z0-9]+/g, "-")}.pdf`, content: doc.content, contentType: "application/pdf" }] : [] });
   } catch (e) {
     error = (e as Error).message.slice(0, 300);
   }
