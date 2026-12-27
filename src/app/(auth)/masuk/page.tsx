@@ -13,7 +13,7 @@ export default async function SignInPage() {
   return (
     <>
       <h1 className="text-4xl">Masuk</h1>
-      <p className="mt-2 mb-7 text-muted">Untuk peserta, perusahaan, pengajar, dan staf RTI Institute.</p>
+      <p className="mt-2 mb-7 text-muted">Selamat datang kembali. Masuk untuk mengakses pelatihan, sertifikat, dan layanan RTI Institute.</p>
       <ActionForm action={signIn} className="grid gap-5">
         <Field label="Email" name="email" type="email" autoComplete="username" required />
         <PasswordField label="Kata sandi" name="password" autoComplete="current-password" />
