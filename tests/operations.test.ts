@@ -1,6 +1,7 @@
 import { createServer, type Server } from "node:net";
 import { eq, sql } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { env } from "@/lib/env";
 import { asSystem, closeDb, withDb, type DbIdentity } from "@/db/client";
 import * as s from "@/db/schema";
 import { grade, saveAnswers, startAttempt, submitAttempt } from "@/lib/exams";
@@ -99,8 +100,14 @@ describe("email dan pekerjaan latar", () => {
   beforeAll(async () => {
     server = createServer((c) => { let data = false, buf = ""; c.write("220 uji\r\n"); c.on("error", () => {}); c.on("data", (d) => { for (const line of d.toString().split("\r\n")) { if (data) { if (line === ".") { data = false; received.push(buf); buf = ""; c.write("250 ok\r\n"); } else buf += `${line}\n`; continue; } if (/^EHLO/i.test(line)) c.write("250 uji\r\n"); else if (/^MAIL/i.test(line)) c.write(reject ? "451 sibuk\r\n" : "250 ok\r\n"); else if (/^RCPT/i.test(line)) c.write("250 ok\r\n"); else if (/^DATA/i.test(line)) { data = true; c.write("354 go\r\n"); } else if (/^QUIT/i.test(line)) c.end("221 bye\r\n"); else if (line) c.write("250 ok\r\n"); } }); });
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    const originalSmtp = env.smtp;
+    vi.spyOn(env, "smtp").mockImplementation(() => {
+      const config = originalSmtp();
+      // Relay palsu tanpa kredensial hanya tersedia di pengujian ini; kode aplikasi tetap mewajibkan TLS.
+      return config?.host === "127.0.0.1" && config.port === (server.address() as { port: number }).port && !config.auth ? { ...config, requireTLS: false } : config;
+    });
   });
-  afterAll(() => { server.close(); delete process.env.SMTP_HOST; });
+  afterAll(() => { vi.restoreAllMocks(); server.close(); delete process.env.SMTP_HOST; });
   it("menahan email tanpa SMTP, mengirimnya setelah SMTP diatur, dan tidak mengirim ganda", async () => {
     const before = await asSystem((db) => db.select({ n: sql<number>`count(*)::int` }).from(s.notifications)); expect(before[0]!.n).toBeGreaterThan(7);
     expect((await runJobs()).held).toBeGreaterThan(7); expect(received).toHaveLength(0);
